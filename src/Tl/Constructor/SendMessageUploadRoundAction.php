@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bazzastyle\BazzaUserBot\Tl\Constructor;
+
+use Bazzastyle\BazzaUserBot\Tl\Support\ConstructorTrait;
+use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
+
+/**
+ * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
+ *
+ * User is uploading a round video
+ *
+ * @see https://docs.madelineproto.xyz/API_docs/constructors/sendMessageUploadRoundAction.html
+ *
+ * @param int $progress Progress percentage
+ */
+final readonly class SendMessageUploadRoundAction implements \Bazzastyle\BazzaUserBot\Tl\Type\SendMessageAction
+{
+    use ConstructorTrait;
+
+    public const TL = 'sendMessageUploadRoundAction';
+    public const FLAG_TRUE = [];
+
+    public function __construct(
+        public int $progress,
+    ) {
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            progress: (int) ($data['progress'] ?? 0),
+        );
+    }
+}

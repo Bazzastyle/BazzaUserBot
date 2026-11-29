@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bazzastyle\BazzaUserBot\Routing;
 
 use Bazzastyle\BazzaUserBot\Exception\BazzaUserBotException;
+use Bazzastyle\BazzaUserBot\Tl\Api as TlApi;
 use Bazzastyle\BazzaUserBot\Update\Update;
 use danog\MadelineProto\EventHandler\Message;
 use danog\MadelineProto\ParseMode;
@@ -19,12 +20,22 @@ final class Context
 {
     private array $attributes = [];
     private bool $propagationStopped = false;
+    private ?TlApi $tl = null;
 
     public function __construct(
         public readonly Update $update,
         public readonly object $api,
         public readonly LoggerInterface $logger,
     ) {
+    }
+
+    /**
+     * Metodi TL di MadelineProto con oggetti tipizzati (Tl\Type / Tl\Constructor):
+     * `$c->tl()->messages->getHistory(peer: $chatId, limit: 10)` restituisce oggetti, non array.
+     */
+    public function tl(): TlApi
+    {
+        return $this->tl ??= new TlApi($this->api);
     }
 
     public function set(string $key, mixed $value): void

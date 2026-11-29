@@ -58,6 +58,42 @@ L'oggetto nativo MadelineProto è in `$c->update->raw`. `OwnerOnlyMiddleware` fi
 ## Tenerlo sempre acceso (systemd)
 Vedi `systemd/bazzauserbot.service.example`: copialo in `/etc/systemd/system/`, adatta `WorkingDirectory`/`ExecStart`, poi `systemctl enable --now <nome>`. Log con `journalctl -u <nome> -f`. Esegui il login (`php login.php`) **prima** di avviare il servizio, e non tenere un secondo `php userbot.php` attivo sulla stessa sessione.
 
+## Types e metodi TL tipizzati
+Come BazzaBot per la Bot API, qui l'intera API MTProto di MadelineProto (layer 234) è disponibile con oggetti tipizzati, generati da `tools/generate-tl.php` (non modificare a mano `src/Tl/`):
+
+- `Tl\Type\*`: un'interfaccia per ogni tipo TL (666), es. `InputPeer`, `Updates`.
+- `Tl\Constructor\*`: una classe `readonly` per ogni costruttore (1752), es. `InputPeerUser`, con `fromArray()`, `toArray()` e `jsonSerialize()` nel formato array di MadelineProto (chiave `_`). Servono sia come parametri sia come risultati.
+- `Tl\Api\*`: un wrapper per ogni namespace (867 metodi), accessibile da `$c->tl()`.
+
+```php
+use Bazzastyle\BazzaUserBot\Tl\Constructor\InputReplyToMessage;
+
+$bot->router->command('storia', function (Context $c, string $args): void {
+    $res = $c->tl()->messages->getHistory(peer: $c->update->getChatId(), limit: 5); // Type\Messages\Messages
+    foreach ($res->messages as $m) {            // list<Type\Message>
+        echo $m::TL, ' ', $m->id, "\n";
+    }
+
+    $c->tl()->messages->sendMessage(
+        peer: $c->update->getChatId(),
+        message: 'ciao',
+        reply_to: new InputReplyToMessage(reply_to_msg_id: $c->update->getMessageId()),
+    );
+});
+```
+- Usa gli argomenti con nome: i parametri obbligatori vengono prima, ma l'ordine non coincide con quello TL.
+- Restano obbligatori solo i parametri-oggetto (`peer`, `channel`, `filter`...). Gli altri sono opzionali: se omessi, MadelineProto usa i suoi default (`0`, `''`, `[]`) e genera da sé `random_id`.
+- Dove MadelineProto lo permette, `peer`/`user`/`channel` accettano anche id, `@username` o l'oggetto update/messaggio; i parametri-oggetto accettano anche un array grezzo.
+- Opzioni native di MadelineProto (`floodWaitLimit`, `queueId`, `cancellation`) si passano in `_extra: [...]`.
+- Se un risultato non corrisponde allo schema viene lanciata `Tl\Support\TlException`; per i metodi non tipizzati (o gli helper come `sendMessage()` di MadelineProto) resta `$c->api`.
+
+**Aggiornare dopo un upgrade di MadelineProto** (il generatore legge lo schema installato; le descrizioni vengono da [MadelineProtoDocs](https://github.com/danog/MadelineProtoDocs)):
+```bash
+git clone --depth 1 https://github.com/danog/MadelineProtoDocs /tmp/mpdocs
+php tools/generate-tl.php --docs=/tmp/mpdocs/docs/API_docs
+vendor/bin/phpunit
+```
+
 ## Test
 ```bash
 vendor/bin/phpunit

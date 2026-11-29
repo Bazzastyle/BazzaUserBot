@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bazzastyle\BazzaUserBot\Tl\Constructor;
+
+use Bazzastyle\BazzaUserBot\Tl\Support\ConstructorTrait;
+use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
+
+/**
+ * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
+ *
+ * Forwarded photo
+ *
+ * @see https://docs.madelineproto.xyz/API_docs/constructors/inputMediaPhoto.html
+ *
+ * @param Type\InputPhoto $id Photo to be forwarded
+ * @param bool $spoiler Whether this media should be hidden behind a spoiler warning
+ * @param bool $live_photo
+ * @param int|null $ttl_seconds Time to live in seconds of self-destructing photo
+ * @param Type\InputDocument|null $video
+ */
+final readonly class InputMediaPhoto implements \Bazzastyle\BazzaUserBot\Tl\Type\InputMedia
+{
+    use ConstructorTrait;
+
+    public const TL = 'inputMediaPhoto';
+    public const FLAG_TRUE = ['spoiler', 'live_photo'];
+
+    public function __construct(
+        public \Bazzastyle\BazzaUserBot\Tl\Type\InputPhoto $id,
+        public bool $spoiler = false,
+        public bool $live_photo = false,
+        public ?int $ttl_seconds = null,
+        public ?\Bazzastyle\BazzaUserBot\Tl\Type\InputDocument $video = null,
+    ) {
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            id: Hydrator::object($data['id'] ?? null, \Bazzastyle\BazzaUserBot\Tl\Type\InputPhoto::class),
+            spoiler: (bool) ($data['spoiler'] ?? false),
+            live_photo: (bool) ($data['live_photo'] ?? false),
+            ttl_seconds: isset($data['ttl_seconds']) ? (int) $data['ttl_seconds'] : null,
+            video: isset($data['video']) ? Hydrator::object($data['video'], \Bazzastyle\BazzaUserBot\Tl\Type\InputDocument::class) : null,
+        );
+    }
+}
