@@ -37,7 +37,26 @@ Ordine: comando → regex → `onUpdateType` → `onText` → `fallback`; un sol
 - Usa **sempre** `OwnerOnlyMiddleware`, altrimenti chiunque ti scriva può far scattare i tuoi comandi.
 - Un userbot controlla un account reale: flood e automazioni aggressive possono portare a limitazioni o ban, ed è soggetto ai Termini di Telegram.
 - File di sessione e `.env` vanno tenuti fuori dalla webroot e mai committati.
-- Ad oggi il Router instrada solo i messaggi (nuovi/modificati/di servizio); gli altri update nativi sono ignorati.
+- Oltre ai messaggi il Router sa instradare altri eventi (vedi sotto); quelli non richiesti vengono scartati subito.
+
+## Eventi
+Con `onUpdateType(UpdateType::X, fn (Context $c) => ...)` ricevi anche eventi diversi dai messaggi. Arrivano solo se registri l'handler (typing e stato online sono molto frequenti).
+
+| UpdateType | Evento |
+|---|---|
+| `Message`, `EditedMessage`, `ServiceMessage` | messaggi nuovi, modificati, di servizio |
+| `DeletedMessages` | messaggi cancellati (`$c->update->getMessageIds()`) |
+| `PinnedMessages` | messaggi fissati/rimossi |
+| `Typing` | un utente sta scrivendo |
+| `UserStatus` | stato online/offline di un utente |
+| `ChatParticipant` | ingressi/uscite/cambi ruolo in gruppi e canali |
+| `JoinRequest` | richieste di ingresso |
+| `Other` | ogni altro update nativo |
+
+L'oggetto nativo MadelineProto è in `$c->update->raw`. `OwnerOnlyMiddleware` filtra solo i messaggi: gli eventi passano sempre. Esempio in `examples/updates/events.php`.
+
+## Tenerlo sempre acceso (systemd)
+Vedi `systemd/bazzauserbot.service.example`: copialo in `/etc/systemd/system/`, adatta `WorkingDirectory`/`ExecStart`, poi `systemctl enable --now <nome>`. Log con `journalctl -u <nome> -f`. Esegui il login (`php login.php`) **prima** di avviare il servizio, e non tenere un secondo `php userbot.php` attivo sulla stessa sessione.
 
 ## Test
 ```bash

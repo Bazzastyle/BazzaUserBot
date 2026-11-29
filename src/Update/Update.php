@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace Bazzastyle\BazzaUserBot\Update;
 
+use danog\MadelineProto\EventHandler\Channel\ChannelParticipant;
+use danog\MadelineProto\EventHandler\ChatInviteRequester;
+use danog\MadelineProto\EventHandler\Delete;
 use danog\MadelineProto\EventHandler\Message;
 use danog\MadelineProto\EventHandler\Message\ChannelMessage;
 use danog\MadelineProto\EventHandler\Message\GroupMessage;
 use danog\MadelineProto\EventHandler\Message\PrivateMessage;
 use danog\MadelineProto\EventHandler\Message\ServiceMessage;
+use danog\MadelineProto\EventHandler\Pinned;
+use danog\MadelineProto\EventHandler\Typing;
+use danog\MadelineProto\EventHandler\User\Status;
 
 /**
  * Wrapper tipizzato sull'oggetto update di MadelineProto (`$raw`). Gli accessori
@@ -28,6 +34,12 @@ final class Update
         $type = match (true) {
             $raw instanceof ServiceMessage => UpdateType::ServiceMessage,
             $raw instanceof Message => ($raw->editDate ?? null) !== null ? UpdateType::EditedMessage : UpdateType::Message,
+            $raw instanceof Delete => UpdateType::DeletedMessages,
+            $raw instanceof Pinned => UpdateType::PinnedMessages,
+            $raw instanceof Typing => UpdateType::Typing,
+            $raw instanceof Status => UpdateType::UserStatus,
+            $raw instanceof ChannelParticipant => UpdateType::ChatParticipant,
+            $raw instanceof ChatInviteRequester => UpdateType::JoinRequest,
             default => UpdateType::Other,
         };
 
@@ -39,9 +51,18 @@ final class Update
         return $this->prop('chatId');
     }
 
+    /** Mittente del messaggio o, per gli altri eventi, l'utente coinvolto (typing, stato, ingresso). */
     public function getFromId(): ?int
     {
-        return $this->prop('senderId');
+        return $this->prop('senderId') ?? $this->prop('userId');
+    }
+
+    /** Id dei messaggi coinvolti (cancellati o fissati), array vuoto per gli altri update. */
+    public function getMessageIds(): array
+    {
+        $ids = $this->prop('ids');
+
+        return is_array($ids) ? $ids : [];
     }
 
     public function getMessageId(): ?int

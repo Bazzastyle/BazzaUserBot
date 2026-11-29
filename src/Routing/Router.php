@@ -127,6 +127,12 @@ final class Router
         return $this;
     }
 
+    /** True se per questo tipo esiste un handler dedicato (il bridge ignora gli update non richiesti). */
+    public function handlesType(UpdateType $type): bool
+    {
+        return isset($this->updateTypeHandlers[$type->value]);
+    }
+
     public function dispatch(Context $context): void
     {
         $terminal = function (Context $context): void {

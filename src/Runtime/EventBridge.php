@@ -8,7 +8,6 @@ use Bazzastyle\BazzaUserBot\Routing\Context;
 use Bazzastyle\BazzaUserBot\Update\Update;
 use Bazzastyle\BazzaUserBot\UserBot;
 use danog\MadelineProto\EventHandler\Attributes\Handler;
-use danog\MadelineProto\EventHandler\Message;
 use danog\MadelineProto\EventHandler\Update as MadelineUpdate;
 use danog\MadelineProto\SimpleEventHandler;
 
@@ -31,12 +30,13 @@ final class EventBridge extends SimpleEventHandler
 
         $update = Update::fromRaw($raw);
 
-        // Per ora il framework instrada solo i messaggi: gli altri update nativi vengono ignorati.
-        if (!$raw instanceof Message) {
-            return;
-        }
-
-        if ($update->isOutgoing() ? !$bot->handleOutgoing : !$bot->handleIncoming) {
+        if ($update->type->isMessage()) {
+            if ($update->isOutgoing() ? !$bot->handleOutgoing : !$bot->handleIncoming) {
+                return;
+            }
+        } elseif (!$bot->router->handlesType($update->type)) {
+            // Gli eventi diversi dai messaggi (typing, stato online, ...) sono molto frequenti:
+            // si instradano solo se qualcuno li ha richiesti con onUpdateType().
             return;
         }
 

@@ -1,0 +1,24 @@
+# Copia in /etc/systemd/system/<nome>.service e adatta WorkingDirectory/User.
+#   systemctl daemon-reload && systemctl enable --now <nome>
+# Log:  journalctl -u <nome> -f
+[Unit]
+Description=BazzaUserBot (%N)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/bots/Bazzastyle
+ExecStart=/usr/bin/php /var/www/bots/Bazzastyle/userbot.php
+Restart=always
+RestartSec=5
+# Evita il loop di riavvii se la configurazione è sbagliata
+StartLimitIntervalSec=120
+StartLimitBurst=5
+# MadelineProto è async: lascia ai worker il tempo di chiudere la sessione
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target

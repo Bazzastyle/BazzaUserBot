@@ -63,4 +63,24 @@ final class RouterTest extends TestCase
         $r->dispatch($this->ctx('.x', out: true));             // account stesso
         self::assertSame(2, $hit);
     }
+
+    public function testNonMessageEventsAreRoutedAndPassOwnerFilter(): void
+    {
+        $got = [];
+        $r = (new Router())
+            ->middleware(new OwnerOnlyMiddleware(new AdminList()))
+            ->onUpdateType(UpdateType::DeletedMessages, function (Context $c) use (&$got): void {
+                $got = $c->update->getMessageIds();
+            });
+
+        self::assertTrue($r->handlesType(UpdateType::DeletedMessages));
+        self::assertFalse($r->handlesType(UpdateType::Typing));
+
+        $raw = (object) ['ids' => [3, 4], 'chatId' => 5, 'userId' => 77];
+        $update = new Update($raw, UpdateType::DeletedMessages);
+        $r->dispatch(new Context($update, new \stdClass(), new NullLogger()));
+
+        self::assertSame([3, 4], $got);
+        self::assertSame(77, $update->getFromId());
+    }
 }
