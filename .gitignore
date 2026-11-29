@@ -1,0 +1,6 @@
+.env
+var/
+vendor/
+composer.lock
+*.madeline
+.phpunit.result.cache
