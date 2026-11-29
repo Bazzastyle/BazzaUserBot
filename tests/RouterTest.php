@@ -83,4 +83,15 @@ final class RouterTest extends TestCase
         self::assertSame([3, 4], $got);
         self::assertSame(77, $update->getFromId());
     }
+
+    public function testServiceMessagesPassOwnerFilter(): void
+    {
+        $hit = 0;
+        $r = (new Router())
+            ->middleware(new OwnerOnlyMiddleware(new AdminList()))
+            ->onUpdateType(UpdateType::ServiceMessage, function () use (&$hit): void { $hit++; });
+
+        $r->dispatch($this->ctx('', out: false, from: 7, type: UpdateType::ServiceMessage));
+        self::assertSame(1, $hit);
+    }
 }
