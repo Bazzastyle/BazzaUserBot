@@ -56,6 +56,13 @@ Con `onUpdateType(UpdateType::X, fn (Context $c) => ...)` ricevi anche eventi di
 L'oggetto nativo MadelineProto è in `$c->update->raw`. `OwnerOnlyMiddleware` filtra solo i messaggi: gli eventi passano sempre. Esempio in `examples/updates/events.php`.
 
 ## Tenerlo sempre acceso (systemd)
+**Log.** `APP_LOG_PATH=var/userbot.log` ruota ogni giorno: si scrive in `var/userbot-AAAA-MM-GG.log` e restano gli ultimi
+`LOG_RETENTION_DAYS` giorni (default 7, oggi compreso; `0` = un solo file che cresce, come prima). Si cancellano solo
+file chiamati esattamente `userbot-AAAA-MM-GG.log`: il vecchio `var/userbot.log` non viene toccato (resta lì, non più
+aggiornato, cancellalo a mano). Il giorno segue `APP_TIMEZONE`. `madeline.log` è del MadelineProto, che lo tronca da solo
+oltre 1 MB. Se il login (`php login.php`) o altri script girano con un utente diverso dal servizio, tieni `var/` scrivibile
+da entrambi: il primo che scrive in un giorno crea il file con i propri permessi.
+
 Vedi `systemd/bazzauserbot.service.example`: copialo in `/etc/systemd/system/`, adatta `WorkingDirectory`/`ExecStart`, poi `systemctl enable --now <nome>`. Log con `journalctl -u <nome> -f`. Esegui il login (`php login.php`) **prima** di avviare il servizio, e non tenere un secondo `php userbot.php` attivo sulla stessa sessione.
 
 ## Test

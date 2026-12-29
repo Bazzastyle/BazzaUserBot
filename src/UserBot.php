@@ -47,6 +47,7 @@ final class UserBot
             self::resolve($baseDir, $config->getString('APP_LOG_PATH', 'var/userbot.log') ?? 'var/userbot.log'),
             'userbot',
             $config->getBool('APP_DEBUG') ? 'debug' : 'info',
+            max(0, $config->getInt('LOG_RETENTION_DAYS', 7) ?? 7),
         );
 
         if ($tz = $config->getString('APP_TIMEZONE')) {
