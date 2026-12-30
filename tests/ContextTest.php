@@ -64,6 +64,25 @@ final class ContextTest extends TestCase
         ], $message->calls);
     }
 
+    public function testAttributesDefaultsApplyOnlyToMissingKeys(): void
+    {
+        $c = $this->context(new \stdClass());
+        $c->set('k', 'real');
+
+        self::assertSame('real', $c->get('k', 'fallback'));
+        self::assertSame('fallback', $c->get('missing', 'fallback'));
+        self::assertNull($c->get('missing'));
+    }
+
+    public function testDeleteRevokesForEveryoneByDefault(): void
+    {
+        $message = RawFactory::make(RecordingMessage::class, ['message' => 'x']);
+
+        $this->context(new \stdClass(), $message)->delete();
+
+        self::assertSame([['delete', true]], $message->calls);
+    }
+
     public function testMessageHelpersRefuseNonMessageUpdates(): void
     {
         $c = $this->context(new \stdClass());

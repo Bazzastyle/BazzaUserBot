@@ -7,6 +7,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-30
+
+### Added
+- Mutation testing with Infection (`infection.json5`, `composer mutation`) and a `mutation.yml` workflow (every Monday and on demand, 92% MSI floor, optional report to the Stryker dashboard). Current measurement: 95% MSI on covered code.
+- 26 new tests, written for the surviving mutants: admin whitelist, `OwnerOnlyMiddleware`, quotes and missing files in `.env`, log line format and rotated file prefixes, folder permissions, middleware order, command prefixes, transactions on a file.
+
 ## [1.4.0] - 2026-12-30
 
 ### Added

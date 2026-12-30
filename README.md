@@ -1,8 +1,34 @@
 # BazzaUserBot
 
+[![API](https://img.shields.io/badge/MadelineProto-8.27.1%09--%20December%2030,%202026-28a8ea.svg?logo=monster)](https://core.telegram.org/bots/api)
+
+[![Licenza](https://img.shields.io/github/license/Bazzastyle/BazzaUserBot)](LICENSE)
+[![Tests](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml)
+[![Ultimo commit](https://img.shields.io/github/last-commit/Bazzastyle/BazzaUserBot)](https://github.com/Bazzastyle/BazzaUserBot/commits/master)
+[![Issue aperte](https://img.shields.io/github/issues/Bazzastyle/BazzaUserBot)](https://github.com/Bazzastyle/BazzaUserBot/issues)
+[![Stelle](https://img.shields.io/github/stars/Bazzastyle/BazzaUserBot?style=flat)](https://github.com/Bazzastyle/BazzaUserBot/stargazers)
+[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/bazzastyle/BazzaUserBot)](https://github.com/bazzastyle/BazzaUserBot/pulls)
+
+[![Packagist Downloads](https://img.shields.io/packagist/dm/bazzastyle/BazzaUserBot)](https://packagist.org/packages/bazzastyle/BazzaUserBot)
+[![Scaricamenti](https://img.shields.io/packagist/dt/bazzastyle/BazzaUserBot)](https://packagist.org/packages/bazzastyle/BazzaUserBot/stats)
+[![Ultima versione](https://img.shields.io/packagist/v/bazzastyle/BazzaUserBot?logo=packagist)](https://packagist.org/packages/bazzastyle/BazzaUserBot)
+[![PHP](https://img.shields.io/packagist/dependency-v/bazzastyle/BazzaUserBot/php?logo=php)](composer.json)
+
+[![Copertura](https://codecov.io/gh/Bazzastyle/BazzaUserBot/graph/badge.svg)](https://codecov.io/gh/Bazzastyle/BazzaUserBot)
+[![Maintainability](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot/maintainability.svg)](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot)
+[![Code Coverage](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot/coverage.svg)](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen)](phpstan.neon)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FBazzastyle%2FBazzaUserBot%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/Bazzastyle/BazzaUserBot/master)
+
+[![Plumb score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/composite.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+[![Plumb security score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/security.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+[![Plumb maintenance score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/maintenance.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+[![Plumb ecosystem score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/ecosystem.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+[![Scanned by Plumb](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/scanned.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+
 🇮🇹 Italiano · [🇬🇧 English](README.en.md)
 
-Framework per **userbot Telegram** (account utente via MTProto) sopra [MadelineProto](https://github.com/danog/madelineproto) v8, con API in stile [BazzaBot](https://github.com/Bazzastyle/BazzaBot): `fromEnvFile`, `Router`, `Context`, middleware, `.env`, PDO opzionale.
+Framework per **userbot Telegram** (account utente via MTProto) sopra [MadelineProto](https://github.com/danog/madelineproto) v8, `fromEnvFile`, `Router`, `Context`, middleware, `.env`, PDO opzionale.
 
 Pacchetto autonomo (proprio `vendor/`): MadelineProto porta dipendenze amphp che non devono mescolarsi con il vendor condiviso dei bot.
 
@@ -68,7 +94,7 @@ da entrambi: il primo che scrive in un giorno crea il file con i propri permessi
 Vedi `systemd/bazzauserbot.service.example`: copialo in `/etc/systemd/system/`, adatta `WorkingDirectory`/`ExecStart`, poi `systemctl enable --now <nome>`. Log con `journalctl -u <nome> -f`. Esegui il login (`php login.php`) **prima** di avviare il servizio, e non tenere un secondo `php userbot.php` attivo sulla stessa sessione.
 
 ## Types e metodi TL tipizzati
-Come BazzaBot per la Bot API, qui l'intera API MTProto di MadelineProto (layer 239) è disponibile con oggetti tipizzati, generati da `tools/generate-tl.php` (non modificare a mano `src/Tl/`):
+L'intera API MTProto di MadelineProto (layer 239) è disponibile con oggetti tipizzati, generati da `tools/generate-tl.php` (non modificare a mano `src/Tl/`):
 
 - `Tl\Type\*`: un'interfaccia per ogni tipo TL (709), es. `InputPeer`, `Updates`.
 - `Tl\Constructor\*`: una classe `readonly` per ogni costruttore (1827), es. `InputPeerUser`, con `fromArray()`, `toArray()` e `jsonSerialize()` nel formato array di MadelineProto (chiave `_`). Servono sia come parametri sia come risultati.
@@ -109,3 +135,5 @@ vendor/bin/phpunit
 ```bash
 vendor/bin/phpunit
 ```
+
+**Mutation testing.** [Infection](https://infection.github.io/) modifica il codice in piccoli modi (inverte una condizione, toglie una chiamata...) e controlla che almeno un test se ne accorga: un mutante che sopravvive indica codice che i test eseguono ma non verificano. Si lancia con `composer mutation` (serve Infection installato come tool, PHP 8.3+, e un driver di coverage: pcov o Xdebug). Il codice generato in `src/Tl/` è escluso: lo protegge `composer check-tl`. Il workflow `mutation.yml` gira ogni lunedì e a richiesta, fallisce sotto il 92% di MSI e, se esiste il secret `STRYKER_DASHBOARD_API_KEY`, pubblica il report sulla dashboard Stryker. Alcuni mutanti sopravvissuti sono innocui (equivalenti): non si inseguono a ogni costo.

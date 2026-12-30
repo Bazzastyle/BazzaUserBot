@@ -7,6 +7,12 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.4.1] - 2026-12-30
+
+### Aggiunto
+- Mutation testing con Infection (`infection.json5`, `composer mutation`) e workflow `mutation.yml` (ogni lunedì e a richiesta, soglia MSI 92%, report opzionale sulla dashboard Stryker). Misura attuale: 95% di MSI sul codice coperto.
+- 26 test nuovi, scritti per i mutanti sopravvissuti: whitelist degli admin, `OwnerOnlyMiddleware`, apici e file mancanti in `.env`, formato delle righe di log e prefissi dei file ruotati, permessi delle cartelle, ordine dei middleware, prefissi dei comandi, transazioni su file.
+
 ## [1.4.0] - 2026-12-30
 
 ### Aggiunto

@@ -128,6 +128,40 @@ final class EventBridgeTest extends TestCase
         self::assertSame([11, 22], $this->bridge()->getReportPeers());
     }
 
+    public function testWithoutABotNothingIsTouchedAtAll(): void
+    {
+        EventBridge::$bot = null;
+        $warnings = [];
+        set_error_handler(static function (int $no, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        });
+        try {
+            $this->bridge()->handleUpdate($this->message('.ping', out: true));
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame([], $warnings);
+    }
+
+    public function testUnrequestedEventsNeverReachTheFallbackOrTextHandlers(): void
+    {
+        $bot = $this->bot();
+        $reached = 0;
+        $bot->router->fallback(static function () use (&$reached): void {
+            $reached++;
+        });
+        $bot->router->onText(static function () use (&$reached): void {
+            $reached++;
+        });
+
+        $this->bridge()->handleUpdate(RawFactory::make(StubTyping::class, ['userId' => 5]));
+
+        self::assertSame(0, $reached);
+    }
+
     private function message(string $text, bool $out): PrivateMessage
     {
         return RawFactory::make(PrivateMessage::class, ['message' => $text, 'out' => $out, 'senderId' => 1, 'chatId' => 1, 'id' => 1]);

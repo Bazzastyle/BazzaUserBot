@@ -34,6 +34,7 @@
         "analyse": "phpstan analyse --no-progress --memory-limit=2G",
         "test:coverage": "phpunit --coverage-clover build/clover.xml",
         "check-coverage": "php tools/check-coverage.php build/clover.xml",
-        "check-tl": "php tools/check-tl.php"
+        "check-tl": "php tools/check-tl.php",
+        "mutation": "infection --threads=max --show-mutations=0"
     }
 }

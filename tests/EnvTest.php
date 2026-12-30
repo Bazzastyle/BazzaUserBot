@@ -42,6 +42,21 @@ final class EnvTest extends TestCase
         self::assertSame(['GOOD' => '1', 'AL' => 'a=b'], Env::load($path));
     }
 
+    public function testQuoteHandlingAtTheEdges(): void
+    {
+        $path = $this->env("A=\"\"\nB=''\nC=\"\nD='\nE=ab\"\nF=ab'\nG='x # y'\nH=\"q\" \n");
+
+        self::assertSame(['A' => '', 'B' => '', 'C' => '"', 'D' => "'", 'E' => 'ab"', 'F' => "ab'", 'G' => 'x # y', 'H' => 'q'], Env::load($path));
+    }
+
+    public function testADirectoryIsReportedAsNotFound(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Env file not found or not readable');
+
+        Env::load(sys_get_temp_dir());
+    }
+
     public function testAMissingFileIsReportedWithItsPath(): void
     {
         $this->expectException(ConfigException::class);

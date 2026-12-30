@@ -121,6 +121,63 @@ final class UserBotTest extends TestCase
         self::assertSame($this->levelOf(MadelineLogger::VERBOSE), $this->settings($bot)->getLogger()->getLevel());
     }
 
+    public function testBuiltDirectlyItHandlesBothDirections(): void
+    {
+        $bot = new UserBot(
+            new \Bazzastyle\BazzaUserBot\Config\Config([]),
+            new \Psr\Log\NullLogger(),
+            new \Bazzastyle\BazzaUserBot\Routing\Router(),
+            new \Bazzastyle\BazzaUserBot\Auth\AdminList(),
+            null,
+            '/s',
+        );
+
+        self::assertTrue($bot->handleOutgoing);
+        self::assertTrue($bot->handleIncoming);
+    }
+
+    public function testLogLevelAndRetentionComeFromTheEnvFile(): void
+    {
+        $quiet = UserBot::fromEnvFile($this->env(['APP_LOG_PATH' => 'q/q.log']));
+        $quiet->logger->debug('hidden');
+        $quiet->logger->info('shown');
+        $text = (string) file_get_contents(glob($this->dir . '/q/q-*.log')[0]);
+        self::assertStringNotContainsString('hidden', $text, 'info is the default level');
+        self::assertStringContainsString('shown', $text);
+
+        $loud = UserBot::fromEnvFile($this->env(['APP_LOG_PATH' => 'l/l.log', 'APP_DEBUG' => 'true']));
+        $loud->logger->debug('visible');
+        self::assertStringContainsString('visible', (string) file_get_contents(glob($this->dir . '/l/l-*.log')[0]));
+
+        self::assertSame(7, $this->retention($quiet));
+        self::assertSame(3, $this->retention(UserBot::fromEnvFile($this->env(['LOG_RETENTION_DAYS' => '3']))));
+        self::assertSame(0, $this->retention(UserBot::fromEnvFile($this->env(['LOG_RETENTION_DAYS' => '-5']))));
+    }
+
+    public function testTheMadelineLogFolderGetsGroupWritePermissionsOrIsReported(): void
+    {
+        $bot = UserBot::fromEnvFile($this->env(['API_ID' => '1', 'API_HASH' => 'h', 'MADELINE_LOG_PATH' => 'ml2/deep/m.log']));
+        $previous = umask(0);
+        try {
+            $this->settings($bot);
+        } finally {
+            umask($previous);
+        }
+        self::assertSame(0775, fileperms($this->dir . '/ml2/deep') & 0777);
+
+        file_put_contents($this->dir . '/blocker', 'x');
+        $blocked = UserBot::fromEnvFile($this->env(['API_ID' => '1', 'API_HASH' => 'h', 'MADELINE_LOG_PATH' => 'blocker/sub/m.log']));
+        $this->expectException(ConfigException::class);
+        $this->settings($blocked);
+    }
+
+    private function retention(UserBot $bot): int
+    {
+        $property = new \ReflectionProperty($bot->logger, 'retentionDays');
+
+        return (int) $property->getValue($bot->logger);
+    }
+
     private function settings(UserBot $bot): Settings
     {
         $method = new \ReflectionMethod($bot, 'madelineSettings');
