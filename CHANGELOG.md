@@ -7,6 +7,15 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.4.3] - 2026-12-30
+
+### Aggiunto
+- Workflow `release.yml`: a ogni tag `X.Y.Z` pubblica la Release GitHub con le note prese da `CHANGELOG.md` e `CHANGELOG.en.md` (fallisce senza pubblicare nulla se manca la sezione della versione). Serve alle "Immutable releases", che proteggono solo le Release e non i tag semplici.
+
+### Modificato
+- `tools/generate-tl.php` riorganizzato: lo script lungo è diventato un punto d'ingresso piccolo più cinque file in `tools/tl/` (schema, documentazione, nomi, costruttori, metodi), fatti di funzioni brevi. Il codice generato è identico byte per byte (verificato su tutti i 2567 file con le descrizioni).
+- `.qlty/qlty.toml`: la regola "troppi parametri" è ignorata solo per il costruttore pubblico di `UserBot`, che non si può cambiare senza rompere la API.
+
 ## [1.4.2] - 2026-12-30
 
 ### Aggiunto

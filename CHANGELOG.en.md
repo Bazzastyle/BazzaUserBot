@@ -7,6 +7,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-30
+
+### Added
+- `release.yml` workflow: on every `X.Y.Z` tag it publishes the GitHub Release with the notes taken from `CHANGELOG.en.md` and `CHANGELOG.md` (it fails without publishing anything if the version has no section). It exists for "Immutable releases", which protect Releases and not bare tags.
+
+### Changed
+- `tools/generate-tl.php` reorganised: the long script is now a small entry point plus five files in `tools/tl/` (schema, docs, names, constructors, methods) made of short functions. The generated code is byte-for-byte identical (checked on all 2567 files, descriptions included).
+- `.qlty/qlty.toml`: the "too many parameters" rule is ignored only for `UserBot`'s public constructor, which cannot change without breaking the API.
+
 ## [1.4.2] - 2026-12-30
 
 ### Added

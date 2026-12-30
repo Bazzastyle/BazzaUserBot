@@ -13,3 +13,10 @@ exclude_patterns = [
 test_patterns = [
   "tests/**",
 ]
+
+# UserBot's public constructor takes every collaborator (config, logger, router, admins, database, session and
+# the two handle flags): it is called with named arguments by UserBot::fromEnvFile() and by anyone who builds
+# the bot by hand, so changing its shape would break the public API. Only this rule, only this file.
+[[ignore]]
+rules = ["function-parameters"]
+file_patterns = ["src/UserBot.php"]
