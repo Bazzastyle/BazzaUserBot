@@ -7,6 +7,17 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.4.0] - 2026-12-30
+
+### Aggiunto
+- `README.en.md`: README in inglese, con selettore di lingua.
+- `tools/check-tl.php` (`composer check-tl`): verifica offline che `src/Tl/` coincida con lo schema TL del MadelineProto installato; gira in CI e fa fallire il job se non è allineato.
+- `tools/generate-tl.php --out=<cartella>`: scrive in una cartella diversa da `src/Tl/`.
+
+### Modificato
+- `src/Tl/` rigenerato al **layer 239** (era 234): 120 file nuovi (tra cui `Api\Agent`, `Api\Feed`), 34 aggiornati, nessuno rimosso. Ora 709 tipi, 1827 costruttori, 915 metodi.
+- `danog/madelineproto` richiesto `^8.27.1` (la versione con il layer 239). Chi ha ancora 8.23.x deve aggiornare MadelineProto.
+
 ## [1.3.3] - 2026-12-30
 
 ### Aggiunto

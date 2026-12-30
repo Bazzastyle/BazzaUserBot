@@ -29,6 +29,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     the `trial_remains_num` counter will be reset to the
  *     maximum value of
  *     [transcribe_audio_trial_weekly_number](https://core.telegram.org/api/config#transcribe-audio-trial-weekly-number).
+ * @param list<Type\TranscriptionTimestamp>|null $timestamps
  */
 final readonly class TranscribedAudio implements \Bazzastyle\BazzaUserBot\Tl\Type\Messages\TranscribedAudio
 {
@@ -43,6 +44,7 @@ final readonly class TranscribedAudio implements \Bazzastyle\BazzaUserBot\Tl\Typ
         public bool $pending = false,
         public ?int $trial_remains_num = null,
         public ?int $trial_remains_until_date = null,
+        public ?array $timestamps = null,
     ) {
     }
 
@@ -55,6 +57,7 @@ final readonly class TranscribedAudio implements \Bazzastyle\BazzaUserBot\Tl\Typ
             pending: (bool) ($data['pending'] ?? false),
             trial_remains_num: isset($data['trial_remains_num']) ? (int) $data['trial_remains_num'] : null,
             trial_remains_until_date: isset($data['trial_remains_until_date']) ? (int) $data['trial_remains_until_date'] : null,
+            timestamps: isset($data['timestamps']) ? Hydrator::list($data['timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
         );
     }
 }

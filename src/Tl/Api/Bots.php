@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "bots" (layer 234), tipizzati. Wrapper di $api->bots->...
+ * Metodi TL del namespace "bots" (layer 239), tipizzati. Wrapper di $api->bots->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Bots
@@ -245,6 +245,8 @@ final class Bots
      * @param string|null $name New bot name
      * @param string|null $about New about text
      * @param string|null $description New description
+     * @param Type\InputPhoto|array|object|null $description_photo
+     * @param Type\InputDocument|array|object|null $description_document
      * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
      * @return bool
      */
@@ -254,6 +256,8 @@ final class Bots
         string|null $name = null,
         string|null $about = null,
         string|null $description = null,
+        array|object|null $description_photo = null,
+        array|object|null $description_document = null,
         array $_extra = [],
     ): bool
     {
@@ -272,6 +276,12 @@ final class Bots
         }
         if ($description !== null) {
             $_args['description'] = $description;
+        }
+        if ($description_photo !== null) {
+            $_args['description_photo'] = $description_photo;
+        }
+        if ($description_document !== null) {
+            $_args['description_document'] = $description_document;
         }
 
         return (bool) $this->mp->bots->setBotInfo(...Hydrator::toWire($_args + $_extra));
@@ -1080,5 +1090,203 @@ final class Bots
         }
 
         return (bool) $this->mp->bots->removeUsername(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * bots.setBotSettings parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/bots.setBotSettings.html
+     *
+     * @param Type\InputUser|int|string|array|object|null $bot
+     * @param bool|null $inline_mode
+     * @param string|null $inline_placeholder
+     * @param bool|null $inline_geo
+     * @param int|null $inline_feedback
+     * @param bool|null $nochats
+     * @param bool|null $chat_history
+     * @param bool|null $business
+     * @param bool|null $can_manage_bots
+     * @param bool|null $guestchat
+     * @param bool|null $guard
+     * @param bool|null $forum_view
+     * @param bool|null $forum_can_manage_topics
+     * @param bool|null $forum_sidebar
+     * @param bool|null $bot_to_bot_communication_mode
+     * @param string|null $callback_mode
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\User
+     */
+    public function setBotSettings(
+        int|string|array|object|null $bot = null,
+        bool|null $inline_mode = null,
+        string|null $inline_placeholder = null,
+        bool|null $inline_geo = null,
+        int|null $inline_feedback = null,
+        bool|null $nochats = null,
+        bool|null $chat_history = null,
+        bool|null $business = null,
+        bool|null $can_manage_bots = null,
+        bool|null $guestchat = null,
+        bool|null $guard = null,
+        bool|null $forum_view = null,
+        bool|null $forum_can_manage_topics = null,
+        bool|null $forum_sidebar = null,
+        bool|null $bot_to_bot_communication_mode = null,
+        string|null $callback_mode = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\User
+    {
+        $_args = [];
+        if ($bot !== null) {
+            $_args['bot'] = $bot;
+        }
+        if ($inline_mode !== null) {
+            $_args['inline_mode'] = $inline_mode;
+        }
+        if ($inline_placeholder !== null) {
+            $_args['inline_placeholder'] = $inline_placeholder;
+        }
+        if ($inline_geo !== null) {
+            $_args['inline_geo'] = $inline_geo;
+        }
+        if ($inline_feedback !== null) {
+            $_args['inline_feedback'] = $inline_feedback;
+        }
+        if ($nochats !== null) {
+            $_args['nochats'] = $nochats;
+        }
+        if ($chat_history !== null) {
+            $_args['chat_history'] = $chat_history;
+        }
+        if ($business !== null) {
+            $_args['business'] = $business;
+        }
+        if ($can_manage_bots !== null) {
+            $_args['can_manage_bots'] = $can_manage_bots;
+        }
+        if ($guestchat !== null) {
+            $_args['guestchat'] = $guestchat;
+        }
+        if ($guard !== null) {
+            $_args['guard'] = $guard;
+        }
+        if ($forum_view !== null) {
+            $_args['forum_view'] = $forum_view;
+        }
+        if ($forum_can_manage_topics !== null) {
+            $_args['forum_can_manage_topics'] = $forum_can_manage_topics;
+        }
+        if ($forum_sidebar !== null) {
+            $_args['forum_sidebar'] = $forum_sidebar;
+        }
+        if ($bot_to_bot_communication_mode !== null) {
+            $_args['bot_to_bot_communication_mode'] = $bot_to_bot_communication_mode;
+        }
+        if ($callback_mode !== null) {
+            $_args['callback_mode'] = $callback_mode;
+        }
+
+        return Hydrator::object($this->mp->bots->setBotSettings(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\User::class);
+    }
+
+    /**
+     * bots.getProfileWidgetQueryAnswer parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/bots.getProfileWidgetQueryAnswer.html
+     *
+     * @param Type\InputUser|int|string|array|object $bot
+     * @param Type\WidgetQueryType|array $query_type
+     * @param string|null $data
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Messages\BotWidgetQueryAnswer
+     */
+    public function getProfileWidgetQueryAnswer(
+        int|string|array|object $bot,
+        \Bazzastyle\BazzaUserBot\Tl\Type\WidgetQueryType|array $query_type,
+        string|null $data = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Messages\BotWidgetQueryAnswer
+    {
+        $_args = ['bot' => $bot, 'query_type' => $query_type];
+        if ($data !== null) {
+            $_args['data'] = $data;
+        }
+
+        return Hydrator::object($this->mp->bots->getProfileWidgetQueryAnswer(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Messages\BotWidgetQueryAnswer::class);
+    }
+
+    /**
+     * bots.editProfileWidgetData parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/bots.editProfileWidgetData.html
+     *
+     * @param int|null $cache_time
+     * @param string|null $public_data
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return bool
+     */
+    public function editProfileWidgetData(
+        int|null $cache_time = null,
+        string|null $public_data = null,
+        array $_extra = [],
+    ): bool
+    {
+        $_args = [];
+        if ($cache_time !== null) {
+            $_args['cache_time'] = $cache_time;
+        }
+        if ($public_data !== null) {
+            $_args['public_data'] = $public_data;
+        }
+
+        return (bool) $this->mp->bots->editProfileWidgetData(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * bots.editProfileWidgetChatData parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/bots.editProfileWidgetChatData.html
+     *
+     * @param Type\InputUser|int|string|array|object $user_id
+     * @param string|null $chat_data
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return bool
+     */
+    public function editProfileWidgetChatData(
+        int|string|array|object $user_id,
+        string|null $chat_data = null,
+        array $_extra = [],
+    ): bool
+    {
+        $_args = ['user_id' => $user_id];
+        if ($chat_data !== null) {
+            $_args['chat_data'] = $chat_data;
+        }
+
+        return (bool) $this->mp->bots->editProfileWidgetChatData(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * bots.getProfileWidgetPublicData parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/bots.getProfileWidgetPublicData.html
+     *
+     * @param Type\InputUser|int|string|array|object $bot
+     * @param int|null $hash string.html) | Optional
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Messages\WidgetPublicData
+     */
+    public function getProfileWidgetPublicData(
+        int|string|array|object $bot,
+        int|null $hash = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Messages\WidgetPublicData
+    {
+        $_args = ['bot' => $bot];
+        if ($hash !== null) {
+            $_args['hash'] = $hash;
+        }
+
+        return Hydrator::object($this->mp->bots->getProfileWidgetPublicData(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Messages\WidgetPublicData::class);
     }
 }

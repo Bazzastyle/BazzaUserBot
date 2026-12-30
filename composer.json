@@ -7,7 +7,7 @@
         "php": "^8.2",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "danog/madelineproto": "^8.0",
+        "danog/madelineproto": "^8.27.1",
         "psr/log": "^3.0"
     },
     "require-dev": {
@@ -33,6 +33,7 @@
         "test": "phpunit",
         "analyse": "phpstan analyse --no-progress --memory-limit=2G",
         "test:coverage": "phpunit --coverage-clover build/clover.xml",
-        "check-coverage": "php tools/check-coverage.php build/clover.xml"
+        "check-coverage": "php tools/check-coverage.php build/clover.xml",
+        "check-tl": "php tools/check-tl.php"
     }
 }

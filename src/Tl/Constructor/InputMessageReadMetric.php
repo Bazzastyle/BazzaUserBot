@@ -20,6 +20,11 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int $active_time_in_view_ms
  * @param int $height_to_viewport_ratio_permille
  * @param int $seen_range_ratio_permille
+ * @param int|null $recommendation_id
+ * @param int|null $recommendation_rank
+ * @param string|null $recommendation_role
+ * @param string|null $surface
+ * @param int|null $event_time
  */
 final readonly class InputMessageReadMetric implements \Bazzastyle\BazzaUserBot\Tl\Type\InputMessageReadMetric
 {
@@ -35,6 +40,11 @@ final readonly class InputMessageReadMetric implements \Bazzastyle\BazzaUserBot\
         public int $active_time_in_view_ms,
         public int $height_to_viewport_ratio_permille,
         public int $seen_range_ratio_permille,
+        public ?int $recommendation_id = null,
+        public ?int $recommendation_rank = null,
+        public ?string $recommendation_role = null,
+        public ?string $surface = null,
+        public ?int $event_time = null,
     ) {
     }
 
@@ -48,6 +58,11 @@ final readonly class InputMessageReadMetric implements \Bazzastyle\BazzaUserBot\
             active_time_in_view_ms: (int) ($data['active_time_in_view_ms'] ?? 0),
             height_to_viewport_ratio_permille: (int) ($data['height_to_viewport_ratio_permille'] ?? 0),
             seen_range_ratio_permille: (int) ($data['seen_range_ratio_permille'] ?? 0),
+            recommendation_id: isset($data['recommendation_id']) ? (int) $data['recommendation_id'] : null,
+            recommendation_rank: isset($data['recommendation_rank']) ? (int) $data['recommendation_rank'] : null,
+            recommendation_role: isset($data['recommendation_role']) ? (string) $data['recommendation_role'] : null,
+            surface: isset($data['surface']) ? (string) $data['surface'] : null,
+            event_time: isset($data['event_time']) ? (int) $data['event_time'] : null,
         );
     }
 }

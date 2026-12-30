@@ -18,6 +18,8 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int $balance
  * @param list<Type\Wallet\CardSticker>|null $stickers
  * @param Type\Wallet\NftItem|null $bg_nft_item
+ * @param int|null $staked_balance
+ * @param int|null $monthly_profit
  */
 final readonly class Card implements \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Card
 {
@@ -31,6 +33,8 @@ final readonly class Card implements \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Car
         public int $balance,
         public ?array $stickers = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Wallet\NftItem $bg_nft_item = null,
+        public ?int $staked_balance = null,
+        public ?int $monthly_profit = null,
     ) {
     }
 
@@ -42,6 +46,8 @@ final readonly class Card implements \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Car
             balance: (int) ($data['balance'] ?? 0),
             stickers: isset($data['stickers']) ? Hydrator::list($data['stickers'], \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\CardSticker::class) : null,
             bg_nft_item: isset($data['bg_nft_item']) ? Hydrator::object($data['bg_nft_item'], \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\NftItem::class) : null,
+            staked_balance: isset($data['staked_balance']) ? (int) $data['staked_balance'] : null,
+            monthly_profit: isset($data['monthly_profit']) ? (int) $data['monthly_profit'] : null,
         );
     }
 }

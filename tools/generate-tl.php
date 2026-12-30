@@ -14,15 +14,17 @@ declare(strict_types=1);
  * (opzionali) vengono dalla documentazione https://docs.madelineproto.xyz/API_docs/ , il cui sorgente è
  * https://github.com/danog/MadelineProtoDocs (cartella docs/API_docs).
  *
- *   php tools/generate-tl.php [--schema=/path/TL_telegram_v234.tl] [--docs=/path/MadelineProtoDocs/docs/API_docs]
+ *   php tools/generate-tl.php [--schema=/path/TL_telegram_v234.tl] [--docs=/path/MadelineProtoDocs/docs/API_docs] [--out=/dir]
+ *
+ * --out cambia la cartella di destinazione (default src/Tl): lo usa tools/check-tl.php per confrontare senza toccare
+ * i file del repository.
  *
  * Sovrascrive per intero i file generati: controlla il diff ed esegui i test prima di committare.
  */
 
 const NS = 'Bazzastyle\\BazzaUserBot\\Tl';
-const OUT = __DIR__ . '/../src/Tl';
-
-$opts = getopt('', ['schema::', 'docs::']);
+$opts = getopt('', ['schema::', 'docs::', 'out::']);
+define('OUT', rtrim((string) ($opts['out'] ?? __DIR__ . '/../src/Tl'), '/'));
 $schemaPath = $opts['schema'] ?? null;
 if ($schemaPath === null) {
     foreach ([__DIR__ . '/../vendor/danog/madelineproto/src', __DIR__ . '/../../../danog/madelineproto/src'] as $dir) {

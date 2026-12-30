@@ -1,5 +1,7 @@
 # BazzaUserBot
 
+🇮🇹 Italiano · [🇬🇧 English](README.en.md)
+
 Framework per **userbot Telegram** (account utente via MTProto) sopra [MadelineProto](https://github.com/danog/madelineproto) v8, con API in stile [BazzaBot](https://github.com/Bazzastyle/BazzaBot): `fromEnvFile`, `Router`, `Context`, middleware, `.env`, PDO opzionale.
 
 Pacchetto autonomo (proprio `vendor/`): MadelineProto porta dipendenze amphp che non devono mescolarsi con il vendor condiviso dei bot.
@@ -66,11 +68,11 @@ da entrambi: il primo che scrive in un giorno crea il file con i propri permessi
 Vedi `systemd/bazzauserbot.service.example`: copialo in `/etc/systemd/system/`, adatta `WorkingDirectory`/`ExecStart`, poi `systemctl enable --now <nome>`. Log con `journalctl -u <nome> -f`. Esegui il login (`php login.php`) **prima** di avviare il servizio, e non tenere un secondo `php userbot.php` attivo sulla stessa sessione.
 
 ## Types e metodi TL tipizzati
-Come BazzaBot per la Bot API, qui l'intera API MTProto di MadelineProto (layer 234) è disponibile con oggetti tipizzati, generati da `tools/generate-tl.php` (non modificare a mano `src/Tl/`):
+Come BazzaBot per la Bot API, qui l'intera API MTProto di MadelineProto (layer 239) è disponibile con oggetti tipizzati, generati da `tools/generate-tl.php` (non modificare a mano `src/Tl/`):
 
-- `Tl\Type\*`: un'interfaccia per ogni tipo TL (666), es. `InputPeer`, `Updates`.
-- `Tl\Constructor\*`: una classe `readonly` per ogni costruttore (1752), es. `InputPeerUser`, con `fromArray()`, `toArray()` e `jsonSerialize()` nel formato array di MadelineProto (chiave `_`). Servono sia come parametri sia come risultati.
-- `Tl\Api\*`: un wrapper per ogni namespace (867 metodi), accessibile da `$c->tl()`.
+- `Tl\Type\*`: un'interfaccia per ogni tipo TL (709), es. `InputPeer`, `Updates`.
+- `Tl\Constructor\*`: una classe `readonly` per ogni costruttore (1827), es. `InputPeerUser`, con `fromArray()`, `toArray()` e `jsonSerialize()` nel formato array di MadelineProto (chiave `_`). Servono sia come parametri sia come risultati.
+- `Tl\Api\*`: un wrapper per ogni namespace (915 metodi), accessibile da `$c->tl()`.
 
 ```php
 use Bazzastyle\BazzaUserBot\Tl\Constructor\InputReplyToMessage;
@@ -100,6 +102,8 @@ git clone --depth 1 https://github.com/danog/MadelineProtoDocs /tmp/mpdocs
 php tools/generate-tl.php --docs=/tmp/mpdocs/docs/API_docs
 vendor/bin/phpunit
 ```
+
+**Verificare l'allineamento** con il MadelineProto installato (offline, ignora le descrizioni): `composer check-tl`. Esce con codice 1 e elenca i file nuovi, spariti o cambiati se lo schema Telegram installato non coincide più con `src/Tl/`.
 
 ## Test
 ```bash

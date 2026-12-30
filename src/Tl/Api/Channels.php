@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "channels" (layer 234), tipizzati. Wrapper di $api->channels->...
+ * Metodi TL del namespace "channels" (layer 239), tipizzati. Wrapper di $api->channels->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Channels
@@ -432,15 +432,20 @@ final class Channels
      * @see https://docs.madelineproto.xyz/API_docs/methods/channels.joinChannel.html
      *
      * @param Type\InputChannel|int|string|array|object $channel Channel/supergroup to join
+     * @param bool|null $for_news
      * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
      * @return Type\Messages\ChatInviteJoinResult
      */
     public function joinChannel(
         int|string|array|object $channel,
+        bool|null $for_news = null,
         array $_extra = [],
     ): \Bazzastyle\BazzaUserBot\Tl\Type\Messages\ChatInviteJoinResult
     {
         $_args = ['channel' => $channel];
+        if ($for_news !== null) {
+            $_args['for_news'] = $for_news;
+        }
 
         return Hydrator::object($this->mp->channels->joinChannel(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Messages\ChatInviteJoinResult::class);
     }
@@ -1668,5 +1673,29 @@ final class Channels
         $_args = ['channel' => $channel, 'tab' => $tab];
 
         return (bool) $this->mp->channels->setMainProfileTab(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * channels.editChannelNews parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/channels.editChannelNews.html
+     *
+     * @param Type\InputChannel|int|string|array|object $channel
+     * @param bool|null $news
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function editChannelNews(
+        int|string|array|object $channel,
+        bool|null $news = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = ['channel' => $channel];
+        if ($news !== null) {
+            $_args['news'] = $news;
+        }
+
+        return Hydrator::object($this->mp->channels->editChannelNews(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
     }
 }

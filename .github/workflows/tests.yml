@@ -55,6 +55,28 @@ jobs:
       - name: Static analysis
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G
 
+  tl-in-step:
+    name: Generated TL classes
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: json, mbstring, pdo, pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      # Fails when the MadelineProto that Composer resolves has a newer Telegram layer than src/Tl:
+      # regenerate with tools/generate-tl.php (see the README).
+      - name: src/Tl matches the installed MadelineProto schema
+        run: php tools/check-tl.php
+
   coverage:
     name: Coverage
     runs-on: ubuntu-latest

@@ -23,8 +23,10 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param bool $welcome_template
  * @param bool $invert_media
  * @param bool $noforwards
+ * @param bool $transcribed
  * @param Type\Peer|null $peer_id
  * @param int|null $top_msg_id
+ * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
  * @param list<Type\MessageEntity>|null $entities
  * @param Type\MessageMedia|null $media
  * @param Type\ReplyMarkup|null $reply_markup
@@ -38,7 +40,7 @@ final readonly class EphemeralMessage implements \Bazzastyle\BazzaUserBot\Tl\Typ
     use ConstructorTrait;
 
     public const TL = 'ephemeralMessage';
-    public const FLAG_TRUE = ['out', 'welcome_template', 'invert_media', 'noforwards'];
+    public const FLAG_TRUE = ['out', 'welcome_template', 'invert_media', 'noforwards', 'transcribed'];
 
     public function __construct(
         public int $id,
@@ -50,8 +52,10 @@ final readonly class EphemeralMessage implements \Bazzastyle\BazzaUserBot\Tl\Typ
         public bool $welcome_template = false,
         public bool $invert_media = false,
         public bool $noforwards = false,
+        public bool $transcribed = false,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Peer $peer_id = null,
         public ?int $top_msg_id = null,
+        public ?array $transcription_timestamps = null,
         public ?array $entities = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\MessageMedia $media = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup $reply_markup = null,
@@ -75,8 +79,10 @@ final readonly class EphemeralMessage implements \Bazzastyle\BazzaUserBot\Tl\Typ
             welcome_template: (bool) ($data['welcome_template'] ?? false),
             invert_media: (bool) ($data['invert_media'] ?? false),
             noforwards: (bool) ($data['noforwards'] ?? false),
+            transcribed: (bool) ($data['transcribed'] ?? false),
             peer_id: isset($data['peer_id']) ? Hydrator::object($data['peer_id'], \Bazzastyle\BazzaUserBot\Tl\Type\Peer::class) : null,
             top_msg_id: isset($data['top_msg_id']) ? (int) $data['top_msg_id'] : null,
+            transcription_timestamps: isset($data['transcription_timestamps']) ? Hydrator::list($data['transcription_timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
             entities: isset($data['entities']) ? Hydrator::list($data['entities'], \Bazzastyle\BazzaUserBot\Tl\Type\MessageEntity::class) : null,
             media: isset($data['media']) ? Hydrator::object($data['media'], \Bazzastyle\BazzaUserBot\Tl\Type\MessageMedia::class) : null,
             reply_markup: isset($data['reply_markup']) ? Hydrator::object($data['reply_markup'], \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup::class) : null,

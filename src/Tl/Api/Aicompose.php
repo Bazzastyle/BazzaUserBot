@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "aicompose" (layer 234), tipizzati. Wrapper di $api->aicompose->...
+ * Metodi TL del namespace "aicompose" (layer 239), tipizzati. Wrapper di $api->aicompose->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Aicompose

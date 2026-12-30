@@ -15,6 +15,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *
  * @see https://docs.madelineproto.xyz/API_docs/constructors/auth.authorizationSignUpRequired.html
  *
+ * @param bool $sim_check_required
  * @param Type\Help\TermsOfService|null $terms_of_service Telegram's terms of service: the user must
  *     read and accept the terms of service
  *     before signing up to telegram
@@ -24,9 +25,10 @@ final readonly class AuthorizationSignUpRequired implements \Bazzastyle\BazzaUse
     use ConstructorTrait;
 
     public const TL = 'auth.authorizationSignUpRequired';
-    public const FLAG_TRUE = [];
+    public const FLAG_TRUE = ['sim_check_required'];
 
     public function __construct(
+        public bool $sim_check_required = false,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Help\TermsOfService $terms_of_service = null,
     ) {
     }
@@ -35,6 +37,7 @@ final readonly class AuthorizationSignUpRequired implements \Bazzastyle\BazzaUse
     public static function fromArray(array $data): self
     {
         return new self(
+            sim_check_required: (bool) ($data['sim_check_required'] ?? false),
             terms_of_service: isset($data['terms_of_service']) ? Hydrator::object($data['terms_of_service'], \Bazzastyle\BazzaUserBot\Tl\Type\Help\TermsOfService::class) : null,
         );
     }

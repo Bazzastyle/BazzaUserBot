@@ -18,6 +18,9 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int|null $pts The [PTS](https://core.telegram.org/api/updates).
  * @param int|null $last_msg_id
  * @param int|null $last_msg_date
+ * @param Type\Message|null $last_message
+ * @param int|null $read_inbox_max_id
+ * @param int|null $read_outbox_max_id
  */
 final readonly class UpdateChannelTooLong implements \Bazzastyle\BazzaUserBot\Tl\Type\Update
 {
@@ -31,6 +34,9 @@ final readonly class UpdateChannelTooLong implements \Bazzastyle\BazzaUserBot\Tl
         public ?int $pts = null,
         public ?int $last_msg_id = null,
         public ?int $last_msg_date = null,
+        public ?\Bazzastyle\BazzaUserBot\Tl\Type\Message $last_message = null,
+        public ?int $read_inbox_max_id = null,
+        public ?int $read_outbox_max_id = null,
     ) {
     }
 
@@ -42,6 +48,9 @@ final readonly class UpdateChannelTooLong implements \Bazzastyle\BazzaUserBot\Tl
             pts: isset($data['pts']) ? (int) $data['pts'] : null,
             last_msg_id: isset($data['last_msg_id']) ? (int) $data['last_msg_id'] : null,
             last_msg_date: isset($data['last_msg_date']) ? (int) $data['last_msg_date'] : null,
+            last_message: isset($data['last_message']) ? Hydrator::object($data['last_message'], \Bazzastyle\BazzaUserBot\Tl\Type\Message::class) : null,
+            read_inbox_max_id: isset($data['read_inbox_max_id']) ? (int) $data['read_inbox_max_id'] : null,
+            read_outbox_max_id: isset($data['read_outbox_max_id']) ? (int) $data['read_outbox_max_id'] : null,
         );
     }
 }

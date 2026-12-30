@@ -37,6 +37,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param bool|null $app_sandbox Used only by official iOS apps for firebase auth: whether a
  *     sandbox-certificate will be used during transmission of the push
  *     notification.
+ * @param Type\InputSimStatus|null $sim_status
  */
 final readonly class CodeSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\CodeSettings
 {
@@ -55,6 +56,7 @@ final readonly class CodeSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\Co
         public ?array $logout_tokens = null,
         public ?string $token = null,
         public ?bool $app_sandbox = null,
+        public ?\Bazzastyle\BazzaUserBot\Tl\Type\InputSimStatus $sim_status = null,
     ) {
     }
 
@@ -71,6 +73,7 @@ final readonly class CodeSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\Co
             logout_tokens: isset($data['logout_tokens']) ? Hydrator::deep($data['logout_tokens']) : null,
             token: isset($data['token']) ? (string) $data['token'] : null,
             app_sandbox: isset($data['app_sandbox']) ? (bool) $data['app_sandbox'] : null,
+            sim_status: isset($data['sim_status']) ? Hydrator::object($data['sim_status'], \Bazzastyle\BazzaUserBot\Tl\Type\InputSimStatus::class) : null,
         );
     }
 }

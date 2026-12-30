@@ -69,6 +69,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param Type\Peer|null $host_id
  * @param int|null $offer_min_stars
  * @param int|null $craft_chance_permille
+ * @param int|null $value_week_ago_usd_amount
  */
 final readonly class StarGiftUnique implements \Bazzastyle\BazzaUserBot\Tl\Type\StarGift
 {
@@ -110,6 +111,7 @@ final readonly class StarGiftUnique implements \Bazzastyle\BazzaUserBot\Tl\Type\
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Peer $host_id = null,
         public ?int $offer_min_stars = null,
         public ?int $craft_chance_permille = null,
+        public ?int $value_week_ago_usd_amount = null,
     ) {
     }
 
@@ -149,6 +151,7 @@ final readonly class StarGiftUnique implements \Bazzastyle\BazzaUserBot\Tl\Type\
             host_id: isset($data['host_id']) ? Hydrator::object($data['host_id'], \Bazzastyle\BazzaUserBot\Tl\Type\Peer::class) : null,
             offer_min_stars: isset($data['offer_min_stars']) ? (int) $data['offer_min_stars'] : null,
             craft_chance_permille: isset($data['craft_chance_permille']) ? (int) $data['craft_chance_permille'] : null,
+            value_week_ago_usd_amount: isset($data['value_week_ago_usd_amount']) ? (int) $data['value_week_ago_usd_amount'] : null,
         );
     }
 }

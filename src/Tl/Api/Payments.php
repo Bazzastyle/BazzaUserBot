@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "payments" (layer 234), tipizzati. Wrapper di $api->payments->...
+ * Metodi TL del namespace "payments" (layer 239), tipizzati. Wrapper di $api->payments->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Payments
@@ -2495,5 +2495,124 @@ final class Payments
         }
 
         return Hydrator::object($this->mp->payments->cancelStarGiftOnchainOffer(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Payments\StarGiftOnchainOfferTx::class);
+    }
+
+    /**
+     * payments.getResaleStarGiftsMerged parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/payments.getResaleStarGiftsMerged.html
+     *
+     * @param bool|null $sort_by_price
+     * @param bool|null $sort_by_num
+     * @param bool|null $sort_desc
+     * @param bool|null $stars_only
+     * @param bool|null $ton_only
+     * @param int|null $attributes_hash
+     * @param list<int>|null $gift_ids
+     * @param list<Type\StarGiftAttributeId>|null $attributes
+     * @param string|null $query
+     * @param string|null $offset
+     * @param int|null $limit
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Payments\ResaleStarGifts
+     */
+    public function getResaleStarGiftsMerged(
+        bool|null $sort_by_price = null,
+        bool|null $sort_by_num = null,
+        bool|null $sort_desc = null,
+        bool|null $stars_only = null,
+        bool|null $ton_only = null,
+        int|null $attributes_hash = null,
+        array|null $gift_ids = null,
+        array|null $attributes = null,
+        string|null $query = null,
+        string|null $offset = null,
+        int|null $limit = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Payments\ResaleStarGifts
+    {
+        $_args = [];
+        if ($sort_by_price !== null) {
+            $_args['sort_by_price'] = $sort_by_price;
+        }
+        if ($sort_by_num !== null) {
+            $_args['sort_by_num'] = $sort_by_num;
+        }
+        if ($sort_desc !== null) {
+            $_args['sort_desc'] = $sort_desc;
+        }
+        if ($stars_only !== null) {
+            $_args['stars_only'] = $stars_only;
+        }
+        if ($ton_only !== null) {
+            $_args['ton_only'] = $ton_only;
+        }
+        if ($attributes_hash !== null) {
+            $_args['attributes_hash'] = $attributes_hash;
+        }
+        if ($gift_ids !== null) {
+            $_args['gift_ids'] = $gift_ids;
+        }
+        if ($attributes !== null) {
+            $_args['attributes'] = $attributes;
+        }
+        if ($query !== null) {
+            $_args['query'] = $query;
+        }
+        if ($offset !== null) {
+            $_args['offset'] = $offset;
+        }
+        if ($limit !== null) {
+            $_args['limit'] = $limit;
+        }
+
+        return Hydrator::object($this->mp->payments->getResaleStarGiftsMerged(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Payments\ResaleStarGifts::class);
+    }
+
+    /**
+     * payments.getUnlistedStarGifts parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/payments.getUnlistedStarGifts.html
+     *
+     * @param bool|null $offerable
+     * @param list<int>|null $gift_ids
+     * @param list<Type\StarGiftAttributeId>|null $attributes
+     * @param int|null $gift_num
+     * @param string|null $offset
+     * @param int|null $limit
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Payments\UnlistedStarGifts
+     */
+    public function getUnlistedStarGifts(
+        bool|null $offerable = null,
+        array|null $gift_ids = null,
+        array|null $attributes = null,
+        int|null $gift_num = null,
+        string|null $offset = null,
+        int|null $limit = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Payments\UnlistedStarGifts
+    {
+        $_args = [];
+        if ($offerable !== null) {
+            $_args['offerable'] = $offerable;
+        }
+        if ($gift_ids !== null) {
+            $_args['gift_ids'] = $gift_ids;
+        }
+        if ($attributes !== null) {
+            $_args['attributes'] = $attributes;
+        }
+        if ($gift_num !== null) {
+            $_args['gift_num'] = $gift_num;
+        }
+        if ($offset !== null) {
+            $_args['offset'] = $offset;
+        }
+        if ($limit !== null) {
+            $_args['limit'] = $limit;
+        }
+
+        return Hydrator::object($this->mp->payments->getUnlistedStarGifts(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Payments\UnlistedStarGifts::class);
     }
 }

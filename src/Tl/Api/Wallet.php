@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "wallet" (layer 234), tipizzati. Wrapper di $api->wallet->...
+ * Metodi TL del namespace "wallet" (layer 239), tipizzati. Wrapper di $api->wallet->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Wallet
@@ -702,5 +702,76 @@ final class Wallet
         }
 
         return Hydrator::object($this->mp->wallet->setCardStickers(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Card::class);
+    }
+
+    /**
+     * wallet.getStakingInfo parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/wallet.getStakingInfo.html
+     *
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Wallet\StakingInfo
+     */
+    public function getStakingInfo(
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingInfo
+    {
+        $_args = [];
+
+        return Hydrator::object($this->mp->wallet->getStakingInfo(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingInfo::class);
+    }
+
+    /**
+     * wallet.stake parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/wallet.stake.html
+     *
+     * @param bool|null $stake_all
+     * @param int|null $amount
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Wallet\StakingPrepared
+     */
+    public function stake(
+        bool|null $stake_all = null,
+        int|null $amount = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingPrepared
+    {
+        $_args = [];
+        if ($stake_all !== null) {
+            $_args['stake_all'] = $stake_all;
+        }
+        if ($amount !== null) {
+            $_args['amount'] = $amount;
+        }
+
+        return Hydrator::object($this->mp->wallet->stake(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingPrepared::class);
+    }
+
+    /**
+     * wallet.unstake parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/wallet.unstake.html
+     *
+     * @param bool|null $withdraw_all
+     * @param int|null $amount
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Wallet\StakingPrepared
+     */
+    public function unstake(
+        bool|null $withdraw_all = null,
+        int|null $amount = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingPrepared
+    {
+        $_args = [];
+        if ($withdraw_all !== null) {
+            $_args['withdraw_all'] = $withdraw_all;
+        }
+        if ($amount !== null) {
+            $_args['amount'] = $amount;
+        }
+
+        return Hydrator::object($this->mp->wallet->unstake(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\StakingPrepared::class);
     }
 }

@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "ephemeral" (layer 234), tipizzati. Wrapper di $api->ephemeral->...
+ * Metodi TL del namespace "ephemeral" (layer 239), tipizzati. Wrapper di $api->ephemeral->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Ephemeral
@@ -28,9 +28,11 @@ final class Ephemeral
      * @param bool|null $welcome
      * @param bool|null $anchor
      * @param bool|null $noforwards
+     * @param bool|null $transcribed
      * @param Type\InputPeer|int|string|array|object|null $peer
      * @param int|null $query_id
      * @param string|null $message
+     * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
      * @param list<Type\MessageEntity>|null $entities
      * @param Type\InputMedia|array|object|null $media
      * @param Type\ReplyMarkup|array|null $reply_markup
@@ -45,9 +47,11 @@ final class Ephemeral
         bool|null $welcome = null,
         bool|null $anchor = null,
         bool|null $noforwards = null,
+        bool|null $transcribed = null,
         int|string|array|object|null $peer = null,
         int|null $query_id = null,
         string|null $message = null,
+        array|null $transcription_timestamps = null,
         array|null $entities = null,
         array|object|null $media = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup|array|null $reply_markup = null,
@@ -69,6 +73,9 @@ final class Ephemeral
         if ($noforwards !== null) {
             $_args['noforwards'] = $noforwards;
         }
+        if ($transcribed !== null) {
+            $_args['transcribed'] = $transcribed;
+        }
         if ($peer !== null) {
             $_args['peer'] = $peer;
         }
@@ -77,6 +84,9 @@ final class Ephemeral
         }
         if ($message !== null) {
             $_args['message'] = $message;
+        }
+        if ($transcription_timestamps !== null) {
+            $_args['transcription_timestamps'] = $transcription_timestamps;
         }
         if ($entities !== null) {
             $_args['entities'] = $entities;
@@ -197,9 +207,11 @@ final class Ephemeral
      * @param Type\InputUser|int|string|array|object $receiver_id
      * @param bool|null $invert_media
      * @param bool|null $welcome
+     * @param bool|null $transcribed
      * @param Type\InputPeer|int|string|array|object|null $peer
      * @param int|null $id
      * @param string|null $message
+     * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
      * @param Type\InputMedia|array|object|null $media
      * @param list<Type\MessageEntity>|null $entities
      * @param Type\ReplyMarkup|array|null $reply_markup
@@ -211,9 +223,11 @@ final class Ephemeral
         int|string|array|object $receiver_id,
         bool|null $invert_media = null,
         bool|null $welcome = null,
+        bool|null $transcribed = null,
         int|string|array|object|null $peer = null,
         int|null $id = null,
         string|null $message = null,
+        array|null $transcription_timestamps = null,
         array|object|null $media = null,
         array|null $entities = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup|array|null $reply_markup = null,
@@ -228,6 +242,9 @@ final class Ephemeral
         if ($welcome !== null) {
             $_args['welcome'] = $welcome;
         }
+        if ($transcribed !== null) {
+            $_args['transcribed'] = $transcribed;
+        }
         if ($peer !== null) {
             $_args['peer'] = $peer;
         }
@@ -236,6 +253,9 @@ final class Ephemeral
         }
         if ($message !== null) {
             $_args['message'] = $message;
+        }
+        if ($transcription_timestamps !== null) {
+            $_args['transcription_timestamps'] = $transcription_timestamps;
         }
         if ($media !== null) {
             $_args['media'] = $media;

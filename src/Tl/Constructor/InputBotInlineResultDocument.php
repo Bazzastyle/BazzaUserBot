@@ -19,23 +19,27 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     docs](https://core.telegram.org/bots/api#inlinequeryresult))
  * @param Type\InputDocument $document Document to send
  * @param Type\InputBotInlineMessage $send_message Message to send when the result is selected
+ * @param bool $transcribed
  * @param string|null $title Result title
  * @param string|null $description Result description
+ * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
  */
 final readonly class InputBotInlineResultDocument implements \Bazzastyle\BazzaUserBot\Tl\Type\InputBotInlineResult
 {
     use ConstructorTrait;
 
     public const TL = 'inputBotInlineResultDocument';
-    public const FLAG_TRUE = [];
+    public const FLAG_TRUE = ['transcribed'];
 
     public function __construct(
         public string $id,
         public string $type,
         public \Bazzastyle\BazzaUserBot\Tl\Type\InputDocument $document,
         public \Bazzastyle\BazzaUserBot\Tl\Type\InputBotInlineMessage $send_message,
+        public bool $transcribed = false,
         public ?string $title = null,
         public ?string $description = null,
+        public ?array $transcription_timestamps = null,
     ) {
     }
 
@@ -47,8 +51,10 @@ final readonly class InputBotInlineResultDocument implements \Bazzastyle\BazzaUs
             type: (string) ($data['type'] ?? ''),
             document: Hydrator::object($data['document'] ?? null, \Bazzastyle\BazzaUserBot\Tl\Type\InputDocument::class),
             send_message: Hydrator::object($data['send_message'] ?? null, \Bazzastyle\BazzaUserBot\Tl\Type\InputBotInlineMessage::class),
+            transcribed: (bool) ($data['transcribed'] ?? false),
             title: isset($data['title']) ? (string) $data['title'] : null,
             description: isset($data['description']) ? (string) $data['description'] : null,
+            transcription_timestamps: isset($data['transcription_timestamps']) ? Hydrator::list($data['transcription_timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
         );
     }
 }

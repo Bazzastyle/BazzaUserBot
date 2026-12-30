@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "fragment" (layer 234), tipizzati. Wrapper di $api->fragment->...
+ * Metodi TL del namespace "fragment" (layer 239), tipizzati. Wrapper di $api->fragment->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Fragment
@@ -37,5 +37,32 @@ final class Fragment
         $_args = ['collectible' => $collectible];
 
         return Hydrator::object($this->mp->fragment->getCollectibleInfo(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Fragment\CollectibleInfo::class);
+    }
+
+    /**
+     * fragment.assignUsername parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/fragment.assignUsername.html
+     *
+     * @param Type\InputPeer|int|string|array|object|null $peer
+     * @param string|null $username
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Fragment\AssignUsernameResult
+     */
+    public function assignUsername(
+        int|string|array|object|null $peer = null,
+        string|null $username = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Fragment\AssignUsernameResult
+    {
+        $_args = [];
+        if ($peer !== null) {
+            $_args['peer'] = $peer;
+        }
+        if ($username !== null) {
+            $_args['username'] = $username;
+        }
+
+        return Hydrator::object($this->mp->fragment->assignUsername(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Fragment\AssignUsernameResult::class);
     }
 }

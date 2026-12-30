@@ -27,6 +27,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     »](https://core.telegram.org/api/sponsored-messages#getting-sponsored-video-advertisements),
  *     the number of seconds to wait after the previous ad is hidden,
  *     before showing the next ad.
+ * @param int|null $first_after_posts
  */
 final readonly class SponsoredMessages implements \Bazzastyle\BazzaUserBot\Tl\Type\Messages\SponsoredMessages
 {
@@ -42,6 +43,7 @@ final readonly class SponsoredMessages implements \Bazzastyle\BazzaUserBot\Tl\Ty
         public ?int $posts_between = null,
         public ?int $start_delay = null,
         public ?int $between_delay = null,
+        public ?int $first_after_posts = null,
     ) {
     }
 
@@ -55,6 +57,7 @@ final readonly class SponsoredMessages implements \Bazzastyle\BazzaUserBot\Tl\Ty
             posts_between: isset($data['posts_between']) ? (int) $data['posts_between'] : null,
             start_delay: isset($data['start_delay']) ? (int) $data['start_delay'] : null,
             between_delay: isset($data['between_delay']) ? (int) $data['between_delay'] : null,
+            first_after_posts: isset($data['first_after_posts']) ? (int) $data['first_after_posts'] : null,
         );
     }
 }

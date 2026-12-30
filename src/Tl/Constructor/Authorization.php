@@ -33,13 +33,14 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param bool $call_requests_disabled Whether this session will accept phone calls
  * @param bool $unconfirmed Whether the session is [unconfirmed, see here
  *     »](https://core.telegram.org/api/auth#confirming-login) for more info.
+ * @param bool $sim_bind_primary
  */
 final readonly class Authorization implements \Bazzastyle\BazzaUserBot\Tl\Type\Authorization
 {
     use ConstructorTrait;
 
     public const TL = 'authorization';
-    public const FLAG_TRUE = ['current', 'official_app', 'password_pending', 'encrypted_requests_disabled', 'call_requests_disabled', 'unconfirmed'];
+    public const FLAG_TRUE = ['current', 'official_app', 'password_pending', 'encrypted_requests_disabled', 'call_requests_disabled', 'unconfirmed', 'sim_bind_primary'];
 
     public function __construct(
         public int $hash,
@@ -60,6 +61,7 @@ final readonly class Authorization implements \Bazzastyle\BazzaUserBot\Tl\Type\A
         public bool $encrypted_requests_disabled = false,
         public bool $call_requests_disabled = false,
         public bool $unconfirmed = false,
+        public bool $sim_bind_primary = false,
     ) {
     }
 
@@ -85,6 +87,7 @@ final readonly class Authorization implements \Bazzastyle\BazzaUserBot\Tl\Type\A
             encrypted_requests_disabled: (bool) ($data['encrypted_requests_disabled'] ?? false),
             call_requests_disabled: (bool) ($data['call_requests_disabled'] ?? false),
             unconfirmed: (bool) ($data['unconfirmed'] ?? false),
+            sim_bind_primary: (bool) ($data['sim_bind_primary'] ?? false),
         );
     }
 }

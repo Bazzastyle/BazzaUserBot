@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "messages" (layer 234), tipizzati. Wrapper di $api->messages->...
+ * Metodi TL del namespace "messages" (layer 239), tipizzati. Wrapper di $api->messages->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Messages
@@ -578,9 +578,11 @@ final class Messages
      *     limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once)
      *     for a fee of 0.1 Telegram Stars per message. The relevant
      *     Stars will be withdrawn from the bot's balance.
+     * @param bool|null $transcribed
      * @param Type\InputReplyTo|array|null $reply_to If set, indicates that the message should be sent
      *     in reply to the specified message or story.
      * @param string|null $message Caption
+     * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
      * @param Type\ReplyMarkup|array|null $reply_markup Reply markup for bot keyboards
      * @param list<Type\MessageEntity>|null $entities Message
      *     [entities](https://core.telegram.org/api/entities)
@@ -618,8 +620,10 @@ final class Messages
         bool|null $update_stickersets_order = null,
         bool|null $invert_media = null,
         bool|null $allow_paid_floodskip = null,
+        bool|null $transcribed = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\InputReplyTo|array|null $reply_to = null,
         string|null $message = null,
+        array|null $transcription_timestamps = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup|array|null $reply_markup = null,
         array|null $entities = null,
         int|null $schedule_date = null,
@@ -654,11 +658,17 @@ final class Messages
         if ($allow_paid_floodskip !== null) {
             $_args['allow_paid_floodskip'] = $allow_paid_floodskip;
         }
+        if ($transcribed !== null) {
+            $_args['transcribed'] = $transcribed;
+        }
         if ($reply_to !== null) {
             $_args['reply_to'] = $reply_to;
         }
         if ($message !== null) {
             $_args['message'] = $message;
+        }
+        if ($transcription_timestamps !== null) {
+            $_args['transcription_timestamps'] = $transcription_timestamps;
         }
         if ($reply_markup !== null) {
             $_args['reply_markup'] = $reply_markup;
@@ -2214,8 +2224,10 @@ final class Messages
      * @param bool|null $no_webpage Disable webpage preview
      * @param bool|null $invert_media If set, any eventual webpage preview will be shown on top of the
      *     message instead of at the bottom.
+     * @param bool|null $transcribed
      * @param int|null $id ID of the message to edit
      * @param string|null $message New message
+     * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
      * @param Type\InputMedia|array|object|null $media New attached media
      * @param Type\ReplyMarkup|array|null $reply_markup Reply markup for inline keyboards
      * @param list<Type\MessageEntity>|null $entities [Message entities for styled
@@ -2234,8 +2246,10 @@ final class Messages
         int|string|array|object $peer,
         bool|null $no_webpage = null,
         bool|null $invert_media = null,
+        bool|null $transcribed = null,
         int|null $id = null,
         string|null $message = null,
+        array|null $transcription_timestamps = null,
         array|object|null $media = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup|array|null $reply_markup = null,
         array|null $entities = null,
@@ -2253,11 +2267,17 @@ final class Messages
         if ($invert_media !== null) {
             $_args['invert_media'] = $invert_media;
         }
+        if ($transcribed !== null) {
+            $_args['transcribed'] = $transcribed;
+        }
         if ($id !== null) {
             $_args['id'] = $id;
         }
         if ($message !== null) {
             $_args['message'] = $message;
+        }
+        if ($transcription_timestamps !== null) {
+            $_args['transcription_timestamps'] = $transcription_timestamps;
         }
         if ($media !== null) {
             $_args['media'] = $media;
@@ -2293,7 +2313,9 @@ final class Messages
      * @param bool|null $no_webpage Disable webpage preview
      * @param bool|null $invert_media If set, any eventual webpage preview will be shown on top of the
      *     message instead of at the bottom.
+     * @param bool|null $transcribed
      * @param string|null $message Message
+     * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
      * @param Type\InputMedia|array|object|null $media Media
      * @param Type\ReplyMarkup|array|null $reply_markup Reply markup for inline keyboards
      * @param list<Type\MessageEntity>|null $entities [Message entities for styled
@@ -2306,7 +2328,9 @@ final class Messages
         \Bazzastyle\BazzaUserBot\Tl\Type\InputBotInlineMessageID|array $id,
         bool|null $no_webpage = null,
         bool|null $invert_media = null,
+        bool|null $transcribed = null,
         string|null $message = null,
+        array|null $transcription_timestamps = null,
         array|object|null $media = null,
         \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup|array|null $reply_markup = null,
         array|null $entities = null,
@@ -2321,8 +2345,14 @@ final class Messages
         if ($invert_media !== null) {
             $_args['invert_media'] = $invert_media;
         }
+        if ($transcribed !== null) {
+            $_args['transcribed'] = $transcribed;
+        }
         if ($message !== null) {
             $_args['message'] = $message;
+        }
+        if ($transcription_timestamps !== null) {
+            $_args['transcription_timestamps'] = $transcription_timestamps;
         }
         if ($media !== null) {
             $_args['media'] = $media;
@@ -5378,6 +5408,7 @@ final class Messages
      * @param string|null $to_lang Two-letter ISO 639-1 language code of the language to which the
      *     message is translated
      * @param string|null $tone
+     * @param string|null $ref
      * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
      * @return Type\Messages\TranslatedText
      */
@@ -5387,6 +5418,7 @@ final class Messages
         array|null $text = null,
         string|null $to_lang = null,
         string|null $tone = null,
+        string|null $ref = null,
         array $_extra = [],
     ): \Bazzastyle\BazzaUserBot\Tl\Type\Messages\TranslatedText
     {
@@ -5405,6 +5437,9 @@ final class Messages
         }
         if ($tone !== null) {
             $_args['tone'] = $tone;
+        }
+        if ($ref !== null) {
+            $_args['ref'] = $ref;
         }
 
         return Hydrator::object($this->mp->messages->translateText(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Messages\TranslatedText::class);
@@ -8674,6 +8709,7 @@ final class Messages
      * @param list<Type\InputRichMessage>|null $text
      * @param string|null $to_lang
      * @param string|null $tone
+     * @param string|null $ref
      * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
      * @return Type\Messages\TranslatedRichMessage
      */
@@ -8683,6 +8719,7 @@ final class Messages
         array|null $text = null,
         string|null $to_lang = null,
         string|null $tone = null,
+        string|null $ref = null,
         array $_extra = [],
     ): \Bazzastyle\BazzaUserBot\Tl\Type\Messages\TranslatedRichMessage
     {
@@ -8701,6 +8738,9 @@ final class Messages
         }
         if ($tone !== null) {
             $_args['tone'] = $tone;
+        }
+        if ($ref !== null) {
+            $_args['ref'] = $ref;
         }
 
         return Hydrator::object($this->mp->messages->translateRichMessage(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Messages\TranslatedRichMessage::class);
@@ -9090,5 +9130,68 @@ final class Messages
         }
 
         return Hydrator::list($this->mp->messages->getTranscriptionModels(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionModel::class);
+    }
+
+    /**
+     * messages.reportFeedEvents parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/messages.reportFeedEvents.html
+     *
+     * @param list<Type\InputFeedEvent>|null $events
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return bool
+     */
+    public function reportFeedEvents(
+        array|null $events = null,
+        array $_extra = [],
+    ): bool
+    {
+        $_args = [];
+        if ($events !== null) {
+            $_args['events'] = $events;
+        }
+
+        return (bool) $this->mp->messages->reportFeedEvents(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * messages.reportNotSpam parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/messages.reportNotSpam.html
+     *
+     * @param Type\InputPeer|int|string|array|object $peer
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return bool
+     */
+    public function reportNotSpam(
+        int|string|array|object $peer,
+        array $_extra = [],
+    ): bool
+    {
+        $_args = ['peer' => $peer];
+
+        return (bool) $this->mp->messages->reportNotSpam(...Hydrator::toWire($_args + $_extra));
+    }
+
+    /**
+     * messages.getVoipModels parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/messages.getVoipModels.html
+     *
+     * @param int|null $version
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return list<Type\VoipModel>
+     */
+    public function getVoipModels(
+        int|null $version = null,
+        array $_extra = [],
+    ): array
+    {
+        $_args = [];
+        if ($version !== null) {
+            $_args['version'] = $version;
+        }
+
+        return Hydrator::list($this->mp->messages->getVoipModels(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\VoipModel::class);
     }
 }

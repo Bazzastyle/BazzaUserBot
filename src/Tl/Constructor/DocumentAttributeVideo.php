@@ -27,6 +27,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     of the video that should be used as static preview and
  *     thumbnail.
  * @param string|null $video_codec Codec used for the video, i.e. "h264", "h265", or "av1"
+ * @param Type\VideoMessageDisplayMetadata|null $display_metadata
  */
 final readonly class DocumentAttributeVideo implements \Bazzastyle\BazzaUserBot\Tl\Type\DocumentAttribute
 {
@@ -45,6 +46,7 @@ final readonly class DocumentAttributeVideo implements \Bazzastyle\BazzaUserBot\
         public ?int $preload_prefix_size = null,
         public ?float $video_start_ts = null,
         public ?string $video_codec = null,
+        public ?\Bazzastyle\BazzaUserBot\Tl\Type\VideoMessageDisplayMetadata $display_metadata = null,
     ) {
     }
 
@@ -61,6 +63,7 @@ final readonly class DocumentAttributeVideo implements \Bazzastyle\BazzaUserBot\
             preload_prefix_size: isset($data['preload_prefix_size']) ? (int) $data['preload_prefix_size'] : null,
             video_start_ts: isset($data['video_start_ts']) ? (float) $data['video_start_ts'] : null,
             video_codec: isset($data['video_codec']) ? (string) $data['video_codec'] : null,
+            display_metadata: isset($data['display_metadata']) ? Hydrator::object($data['display_metadata'], \Bazzastyle\BazzaUserBot\Tl\Type\VideoMessageDisplayMetadata::class) : null,
         );
     }
 }

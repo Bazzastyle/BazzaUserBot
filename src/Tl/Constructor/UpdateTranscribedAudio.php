@@ -21,6 +21,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param bool $pending Whether this transcription is still pending and further
  *     [updateTranscribedAudio](https://docs.madelineproto.xyz/API_docs/constructors/updateTranscribedAudio.html)
  *     about it will be sent in the future.
+ * @param list<Type\TranscriptionTimestamp>|null $timestamps
  */
 final readonly class UpdateTranscribedAudio implements \Bazzastyle\BazzaUserBot\Tl\Type\Update
 {
@@ -35,6 +36,7 @@ final readonly class UpdateTranscribedAudio implements \Bazzastyle\BazzaUserBot\
         public int $transcription_id,
         public string $text,
         public bool $pending = false,
+        public ?array $timestamps = null,
     ) {
     }
 
@@ -47,6 +49,7 @@ final readonly class UpdateTranscribedAudio implements \Bazzastyle\BazzaUserBot\
             transcription_id: (int) ($data['transcription_id'] ?? 0),
             text: (string) ($data['text'] ?? ''),
             pending: (bool) ($data['pending'] ?? false),
+            timestamps: isset($data['timestamps']) ? Hydrator::list($data['timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
         );
     }
 }

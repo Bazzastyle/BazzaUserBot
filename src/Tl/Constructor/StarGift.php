@@ -32,6 +32,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     the remaining slots for the current user in `per_user_remains`.
  * @param bool $peer_color_available
  * @param bool $auction
+ * @param bool $new
  * @param int|null $availability_remains For limited-supply gifts: the remaining number of gifts
  *     that may be bought.
  * @param int|null $availability_total For limited-supply gifts: the total number of gifts that was
@@ -69,7 +70,7 @@ final readonly class StarGift implements \Bazzastyle\BazzaUserBot\Tl\Type\StarGi
     use ConstructorTrait;
 
     public const TL = 'starGift';
-    public const FLAG_TRUE = ['limited', 'sold_out', 'birthday', 'require_premium', 'limited_per_user', 'peer_color_available', 'auction'];
+    public const FLAG_TRUE = ['limited', 'sold_out', 'birthday', 'require_premium', 'limited_per_user', 'peer_color_available', 'auction', 'new'];
 
     public function __construct(
         public int $id,
@@ -83,6 +84,7 @@ final readonly class StarGift implements \Bazzastyle\BazzaUserBot\Tl\Type\StarGi
         public bool $limited_per_user = false,
         public bool $peer_color_available = false,
         public bool $auction = false,
+        public bool $new = false,
         public ?int $availability_remains = null,
         public ?int $availability_total = null,
         public ?int $availability_resale = null,
@@ -118,6 +120,7 @@ final readonly class StarGift implements \Bazzastyle\BazzaUserBot\Tl\Type\StarGi
             limited_per_user: (bool) ($data['limited_per_user'] ?? false),
             peer_color_available: (bool) ($data['peer_color_available'] ?? false),
             auction: (bool) ($data['auction'] ?? false),
+            new: (bool) ($data['new'] ?? false),
             availability_remains: isset($data['availability_remains']) ? (int) $data['availability_remains'] : null,
             availability_total: isset($data['availability_total']) ? (int) $data['availability_total'] : null,
             availability_resale: isset($data['availability_resale']) ? (int) $data['availability_resale'] : null,

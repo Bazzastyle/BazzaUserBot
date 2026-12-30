@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "auth" (layer 234), tipizzati. Wrapper di $api->auth->...
+ * Metodi TL del namespace "auth" (layer 239), tipizzati. Wrapper di $api->auth->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Auth
@@ -64,6 +64,7 @@ final class Auth
      * @param bool|null $no_joined_notifications If set, users on Telegram that have already added
      *     `phone_number` to their contacts will *not* receive
      *     signup notifications about this user.
+     * @param bool|null $auto_code_entry
      * @param string|null $phone_number Phone number in the international format
      * @param string|null $phone_code_hash SMS-message ID
      * @param string|null $first_name New user first name
@@ -73,6 +74,7 @@ final class Auth
      */
     public function signUp(
         bool|null $no_joined_notifications = null,
+        bool|null $auto_code_entry = null,
         string|null $phone_number = null,
         string|null $phone_code_hash = null,
         string|null $first_name = null,
@@ -83,6 +85,9 @@ final class Auth
         $_args = [];
         if ($no_joined_notifications !== null) {
             $_args['no_joined_notifications'] = $no_joined_notifications;
+        }
+        if ($auto_code_entry !== null) {
+            $_args['auto_code_entry'] = $auto_code_entry;
         }
         if ($phone_number !== null) {
             $_args['phone_number'] = $phone_number;
@@ -106,6 +111,7 @@ final class Auth
      *
      * @see https://docs.madelineproto.xyz/API_docs/methods/auth.signIn.html
      *
+     * @param bool|null $auto_code_entry
      * @param string|null $phone_number Phone number in the international format
      * @param string|null $phone_code_hash SMS-message ID, obtained from
      *     [auth.sendCode](https://docs.madelineproto.xyz/API_docs/methods/auth.sendCode.html)
@@ -115,6 +121,7 @@ final class Auth
      * @return Type\Auth\Authorization
      */
     public function signIn(
+        bool|null $auto_code_entry = null,
         string|null $phone_number = null,
         string|null $phone_code_hash = null,
         string|null $phone_code = null,
@@ -123,6 +130,9 @@ final class Auth
     ): \Bazzastyle\BazzaUserBot\Tl\Type\Auth\Authorization
     {
         $_args = [];
+        if ($auto_code_entry !== null) {
+            $_args['auto_code_entry'] = $auto_code_entry;
+        }
         if ($phone_number !== null) {
             $_args['phone_number'] = $phone_number;
         }

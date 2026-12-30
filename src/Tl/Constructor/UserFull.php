@@ -123,6 +123,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int|null $bot_manager_id
  * @param Type\Wallet\Card|null $wallet_card
  * @param Type\ShareTheme|null $share_theme
+ * @param Type\BotProfileWidget|null $bot_profile_widget
  */
 final readonly class UserFull implements \Bazzastyle\BazzaUserBot\Tl\Type\UserFull
 {
@@ -192,6 +193,7 @@ final readonly class UserFull implements \Bazzastyle\BazzaUserBot\Tl\Type\UserFu
         public ?int $bot_manager_id = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Card $wallet_card = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\ShareTheme $share_theme = null,
+        public ?\Bazzastyle\BazzaUserBot\Tl\Type\BotProfileWidget $bot_profile_widget = null,
     ) {
     }
 
@@ -259,6 +261,7 @@ final readonly class UserFull implements \Bazzastyle\BazzaUserBot\Tl\Type\UserFu
             bot_manager_id: isset($data['bot_manager_id']) ? (int) $data['bot_manager_id'] : null,
             wallet_card: isset($data['wallet_card']) ? Hydrator::object($data['wallet_card'], \Bazzastyle\BazzaUserBot\Tl\Type\Wallet\Card::class) : null,
             share_theme: isset($data['share_theme']) ? Hydrator::object($data['share_theme'], \Bazzastyle\BazzaUserBot\Tl\Type\ShareTheme::class) : null,
+            bot_profile_widget: isset($data['bot_profile_widget']) ? Hydrator::object($data['bot_profile_widget'], \Bazzastyle\BazzaUserBot\Tl\Type\BotProfileWidget::class) : null,
         );
     }
 }

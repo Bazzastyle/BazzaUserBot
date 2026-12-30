@@ -41,6 +41,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param bool $video_processing_pending
  * @param bool $paid_suggested_post_stars
  * @param bool $paid_suggested_post_ton
+ * @param bool $transcribed
  * @param Type\Peer|null $from_id ID of the sender of the message
  * @param int|null $from_boosts_applied Supergroups only, contains the number of
  *     [boosts](https://core.telegram.org/api/boost) this user has
@@ -70,6 +71,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int|null $via_business_bot_id
  * @param Type\Peer|null $guestchat_via_from
  * @param Type\MessageReplyHeader|null $reply_to Reply information
+ * @param list<Type\TranscriptionTimestamp>|null $transcription_timestamps
  * @param Type\MessageMedia|null $media Media attachment
  * @param Type\ReplyMarkup|null $reply_markup Reply markup (bot/inline keyboards)
  * @param list<Type\MessageEntity>|null $entities Message
@@ -111,7 +113,7 @@ final readonly class Message implements \Bazzastyle\BazzaUserBot\Tl\Type\Message
     use ConstructorTrait;
 
     public const TL = 'message';
-    public const FLAG_TRUE = ['out', 'mentioned', 'media_unread', 'silent', 'post', 'from_scheduled', 'legacy', 'edit_hide', 'pinned', 'noforwards', 'invert_media', 'offline', 'video_processing_pending', 'paid_suggested_post_stars', 'paid_suggested_post_ton'];
+    public const FLAG_TRUE = ['out', 'mentioned', 'media_unread', 'silent', 'post', 'from_scheduled', 'legacy', 'edit_hide', 'pinned', 'noforwards', 'invert_media', 'offline', 'video_processing_pending', 'paid_suggested_post_stars', 'paid_suggested_post_ton', 'transcribed'];
 
     public function __construct(
         public int $id,
@@ -133,6 +135,7 @@ final readonly class Message implements \Bazzastyle\BazzaUserBot\Tl\Type\Message
         public bool $video_processing_pending = false,
         public bool $paid_suggested_post_stars = false,
         public bool $paid_suggested_post_ton = false,
+        public bool $transcribed = false,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Peer $from_id = null,
         public ?int $from_boosts_applied = null,
         public ?string $from_rank = null,
@@ -142,6 +145,7 @@ final readonly class Message implements \Bazzastyle\BazzaUserBot\Tl\Type\Message
         public ?int $via_business_bot_id = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\Peer $guestchat_via_from = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\MessageReplyHeader $reply_to = null,
+        public ?array $transcription_timestamps = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\MessageMedia $media = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup $reply_markup = null,
         public ?array $entities = null,
@@ -189,6 +193,7 @@ final readonly class Message implements \Bazzastyle\BazzaUserBot\Tl\Type\Message
             video_processing_pending: (bool) ($data['video_processing_pending'] ?? false),
             paid_suggested_post_stars: (bool) ($data['paid_suggested_post_stars'] ?? false),
             paid_suggested_post_ton: (bool) ($data['paid_suggested_post_ton'] ?? false),
+            transcribed: (bool) ($data['transcribed'] ?? false),
             from_id: isset($data['from_id']) ? Hydrator::object($data['from_id'], \Bazzastyle\BazzaUserBot\Tl\Type\Peer::class) : null,
             from_boosts_applied: isset($data['from_boosts_applied']) ? (int) $data['from_boosts_applied'] : null,
             from_rank: isset($data['from_rank']) ? (string) $data['from_rank'] : null,
@@ -198,6 +203,7 @@ final readonly class Message implements \Bazzastyle\BazzaUserBot\Tl\Type\Message
             via_business_bot_id: isset($data['via_business_bot_id']) ? (int) $data['via_business_bot_id'] : null,
             guestchat_via_from: isset($data['guestchat_via_from']) ? Hydrator::object($data['guestchat_via_from'], \Bazzastyle\BazzaUserBot\Tl\Type\Peer::class) : null,
             reply_to: isset($data['reply_to']) ? Hydrator::object($data['reply_to'], \Bazzastyle\BazzaUserBot\Tl\Type\MessageReplyHeader::class) : null,
+            transcription_timestamps: isset($data['transcription_timestamps']) ? Hydrator::list($data['transcription_timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
             media: isset($data['media']) ? Hydrator::object($data['media'], \Bazzastyle\BazzaUserBot\Tl\Type\MessageMedia::class) : null,
             reply_markup: isset($data['reply_markup']) ? Hydrator::object($data['reply_markup'], \Bazzastyle\BazzaUserBot\Tl\Type\ReplyMarkup::class) : null,
             entities: isset($data['entities']) ? Hydrator::list($data['entities'], \Bazzastyle\BazzaUserBot\Tl\Type\MessageEntity::class) : null,

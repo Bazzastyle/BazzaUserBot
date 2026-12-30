@@ -35,6 +35,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     [channels.toggleViewForumAsMessages](https://docs.madelineproto.xyz/API_docs/methods/channels.toggleViewForumAsMessages.html)
  *     method; invoking this method will update the value of this
  *     flag.
+ * @param bool $spam
  * @param int|null $pts [PTS](https://core.telegram.org/api/updates)
  * @param Type\DraftMessage|null $draft Message [draft](https://core.telegram.org/api/drafts)
  * @param int|null $folder_id [Peer folder ID, for more info click
@@ -46,7 +47,7 @@ final readonly class Dialog implements \Bazzastyle\BazzaUserBot\Tl\Type\Dialog
     use ConstructorTrait;
 
     public const TL = 'dialog';
-    public const FLAG_TRUE = ['pinned', 'unread_mark', 'view_forum_as_messages'];
+    public const FLAG_TRUE = ['pinned', 'unread_mark', 'view_forum_as_messages', 'spam'];
 
     public function __construct(
         public \Bazzastyle\BazzaUserBot\Tl\Type\Peer $peer,
@@ -61,6 +62,7 @@ final readonly class Dialog implements \Bazzastyle\BazzaUserBot\Tl\Type\Dialog
         public bool $pinned = false,
         public bool $unread_mark = false,
         public bool $view_forum_as_messages = false,
+        public bool $spam = false,
         public ?int $pts = null,
         public ?\Bazzastyle\BazzaUserBot\Tl\Type\DraftMessage $draft = null,
         public ?int $folder_id = null,
@@ -84,6 +86,7 @@ final readonly class Dialog implements \Bazzastyle\BazzaUserBot\Tl\Type\Dialog
             pinned: (bool) ($data['pinned'] ?? false),
             unread_mark: (bool) ($data['unread_mark'] ?? false),
             view_forum_as_messages: (bool) ($data['view_forum_as_messages'] ?? false),
+            spam: (bool) ($data['spam'] ?? false),
             pts: isset($data['pts']) ? (int) $data['pts'] : null,
             draft: isset($data['draft']) ? Hydrator::object($data['draft'], \Bazzastyle\BazzaUserBot\Tl\Type\DraftMessage::class) : null,
             folder_id: isset($data['folder_id']) ? (int) $data['folder_id'] : null,

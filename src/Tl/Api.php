@@ -12,6 +12,7 @@ namespace Bazzastyle\BazzaUserBot\Tl;
 final class Api
 {
     public readonly Api\Account $account;
+    public readonly Api\Agent $agent;
     public readonly Api\Aicompose $aicompose;
     public readonly Api\Auth $auth;
     public readonly Api\Bots $bots;
@@ -20,6 +21,7 @@ final class Api
     public readonly Api\Communities $communities;
     public readonly Api\Contacts $contacts;
     public readonly Api\Ephemeral $ephemeral;
+    public readonly Api\Feed $feed;
     public readonly Api\Folders $folders;
     public readonly Api\Fragment $fragment;
     public readonly Api\Help $help;
@@ -43,6 +45,7 @@ final class Api
     public function __construct(object $mp)
     {
         $this->account = new Api\Account($mp);
+        $this->agent = new Api\Agent($mp);
         $this->aicompose = new Api\Aicompose($mp);
         $this->auth = new Api\Auth($mp);
         $this->bots = new Api\Bots($mp);
@@ -51,6 +54,7 @@ final class Api
         $this->communities = new Api\Communities($mp);
         $this->contacts = new Api\Contacts($mp);
         $this->ephemeral = new Api\Ephemeral($mp);
+        $this->feed = new Api\Feed($mp);
         $this->folders = new Api\Folders($mp);
         $this->fragment = new Api\Fragment($mp);
         $this->help = new Api\Help($mp);

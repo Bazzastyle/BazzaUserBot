@@ -17,6 +17,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  * @param int $transcription_id
  * @param string $text
  * @param bool $pending
+ * @param list<Type\TranscriptionTimestamp>|null $timestamps
  */
 final readonly class UpdateTranscribedAudioFile implements \Bazzastyle\BazzaUserBot\Tl\Type\Update
 {
@@ -29,6 +30,7 @@ final readonly class UpdateTranscribedAudioFile implements \Bazzastyle\BazzaUser
         public int $transcription_id,
         public string $text,
         public bool $pending = false,
+        public ?array $timestamps = null,
     ) {
     }
 
@@ -39,6 +41,7 @@ final readonly class UpdateTranscribedAudioFile implements \Bazzastyle\BazzaUser
             transcription_id: (int) ($data['transcription_id'] ?? 0),
             text: (string) ($data['text'] ?? ''),
             pending: (bool) ($data['pending'] ?? false),
+            timestamps: isset($data['timestamps']) ? Hydrator::list($data['timestamps'], \Bazzastyle\BazzaUserBot\Tl\Type\TranscriptionTimestamp::class) : null,
         );
     }
 }

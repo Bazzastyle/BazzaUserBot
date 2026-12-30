@@ -7,6 +7,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-30
+
+### Added
+- `README.en.md`: English README, with a language switch.
+- `tools/check-tl.php` (`composer check-tl`): offline check that `src/Tl/` matches the TL schema of the installed MadelineProto; it runs in CI and fails the job when they are out of step.
+- `tools/generate-tl.php --out=<dir>`: writes to a directory other than `src/Tl/`.
+
+### Changed
+- `src/Tl/` regenerated at **layer 239** (was 234): 120 new files (including `Api\Agent`, `Api\Feed`), 34 updated, none removed. Now 709 types, 1827 constructors, 915 methods.
+- `danog/madelineproto` now requires `^8.27.1` (the release with layer 239). Anyone still on 8.23.x must upgrade MadelineProto.
+
 ## [1.3.3] - 2026-12-30
 
 ### Added

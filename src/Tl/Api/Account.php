@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "account" (layer 234), tipizzati. Wrapper di $api->account->...
+ * Metodi TL del namespace "account" (layer 239), tipizzati. Wrapper di $api->account->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Account
@@ -3260,5 +3260,231 @@ final class Account
         $_args = [];
 
         return Hydrator::object($this->mp->account->deleteWebBrowserSettingsExceptions(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Account\WebBrowserSettings::class);
+    }
+
+    /**
+     * account.reportSimBindDiagnostics parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.reportSimBindDiagnostics.html
+     *
+     * @param list<Type\InputSimBindDiagnosticEvent>|null $events
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function reportSimBindDiagnostics(
+        array|null $events = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = [];
+        if ($events !== null) {
+            $_args['events'] = $events;
+        }
+
+        return Hydrator::object($this->mp->account->reportSimBindDiagnostics(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.requestSimBind parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.requestSimBind.html
+     *
+     * @param Type\CodeSettings|array $settings
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Auth\SentCode
+     */
+    public function requestSimBind(
+        \Bazzastyle\BazzaUserBot\Tl\Type\CodeSettings|array $settings,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Auth\SentCode
+    {
+        $_args = ['settings' => $settings];
+
+        return Hydrator::object($this->mp->account->requestSimBind(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Auth\SentCode::class);
+    }
+
+    /**
+     * account.confirmSimBind parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.confirmSimBind.html
+     *
+     * @param string|null $phone_code_hash
+     * @param string|null $phone_code
+     * @param Type\InputSimInfo|array|null $sim
+     * @param Type\InputSimStatus|array|null $status
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function confirmSimBind(
+        string|null $phone_code_hash = null,
+        string|null $phone_code = null,
+        \Bazzastyle\BazzaUserBot\Tl\Type\InputSimInfo|array|null $sim = null,
+        \Bazzastyle\BazzaUserBot\Tl\Type\InputSimStatus|array|null $status = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = [];
+        if ($phone_code_hash !== null) {
+            $_args['phone_code_hash'] = $phone_code_hash;
+        }
+        if ($phone_code !== null) {
+            $_args['phone_code'] = $phone_code;
+        }
+        if ($sim !== null) {
+            $_args['sim'] = $sim;
+        }
+        if ($status !== null) {
+            $_args['status'] = $status;
+        }
+
+        return Hydrator::object($this->mp->account->confirmSimBind(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.requestSimBindOutbound parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.requestSimBindOutbound.html
+     *
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Account\SimBindChallenge
+     */
+    public function requestSimBindOutbound(
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Account\SimBindChallenge
+    {
+        $_args = [];
+
+        return Hydrator::object($this->mp->account->requestSimBindOutbound(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Account\SimBindChallenge::class);
+    }
+
+    /**
+     * account.confirmSimBindOutbound parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.confirmSimBindOutbound.html
+     *
+     * @param string|null $token
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function confirmSimBindOutbound(
+        string|null $token = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = [];
+        if ($token !== null) {
+            $_args['token'] = $token;
+        }
+
+        return Hydrator::object($this->mp->account->confirmSimBindOutbound(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.getSimBindState parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.getSimBindState.html
+     *
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function getSimBindState(
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = [];
+
+        return Hydrator::object($this->mp->account->getSimBindState(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.reportSimStatus parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.reportSimStatus.html
+     *
+     * @param Type\InputSimStatus|array $status
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function reportSimStatus(
+        \Bazzastyle\BazzaUserBot\Tl\Type\InputSimStatus|array $status,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = ['status' => $status];
+
+        return Hydrator::object($this->mp->account->reportSimStatus(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.requestSimBindNative parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.requestSimBindNative.html
+     *
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Account\SimBindNonce
+     */
+    public function requestSimBindNative(
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Account\SimBindNonce
+    {
+        $_args = [];
+
+        return Hydrator::object($this->mp->account->requestSimBindNative(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Account\SimBindNonce::class);
+    }
+
+    /**
+     * account.confirmSimBindNative parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.confirmSimBindNative.html
+     *
+     * @param Type\InputSimStatus|array $status
+     * @param string|null $nonce
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function confirmSimBindNative(
+        \Bazzastyle\BazzaUserBot\Tl\Type\InputSimStatus|array $status,
+        string|null $nonce = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = ['status' => $status];
+        if ($nonce !== null) {
+            $_args['nonce'] = $nonce;
+        }
+
+        return Hydrator::object($this->mp->account->confirmSimBindNative(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
+    }
+
+    /**
+     * account.reportSimState parameters, return type and example
+     *
+     * @see https://docs.madelineproto.xyz/API_docs/methods/account.reportSimState.html
+     *
+     * @param bool|null $sim_present
+     * @param bool|null $sim_changed
+     * @param Type\InputSimInfo|array|null $sim
+     * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
+     * @return Type\Updates
+     */
+    public function reportSimState(
+        bool|null $sim_present = null,
+        bool|null $sim_changed = null,
+        \Bazzastyle\BazzaUserBot\Tl\Type\InputSimInfo|array|null $sim = null,
+        array $_extra = [],
+    ): \Bazzastyle\BazzaUserBot\Tl\Type\Updates
+    {
+        $_args = [];
+        if ($sim_present !== null) {
+            $_args['sim_present'] = $sim_present;
+        }
+        if ($sim_changed !== null) {
+            $_args['sim_changed'] = $sim_changed;
+        }
+        if ($sim !== null) {
+            $_args['sim'] = $sim;
+        }
+
+        return Hydrator::object($this->mp->account->reportSimState(...Hydrator::toWire($_args + $_extra)), \Bazzastyle\BazzaUserBot\Tl\Type\Updates::class);
     }
 }

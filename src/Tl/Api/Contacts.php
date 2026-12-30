@@ -9,7 +9,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
 /**
  * AUTO-GENERATED — DO NOT EDIT BY HAND. Regenerate with: php tools/generate-tl.php
  *
- * Metodi TL del namespace "contacts" (layer 234), tipizzati. Wrapper di $api->contacts->...
+ * Metodi TL del namespace "contacts" (layer 239), tipizzati. Wrapper di $api->contacts->...
  * di MadelineProto: accetta e restituisce oggetti di Tl\Type / Tl\Constructor.
  */
 final class Contacts
@@ -168,18 +168,23 @@ final class Contacts
      * @param bool|null $my_stories_from Whether the peer should be added to the story blocklist; if not
      *     set, the peer will be added to the main blocklist, see [here
      *     »](https://core.telegram.org/api/block) for more info.
+     * @param int|null $until_date
      * @param array<string, mixed> $_extra Opzioni native di MadelineProto (floodWaitLimit, queueId, cancellation, ...)
      * @return bool
      */
     public function block(
         int|string|array|object $id,
         bool|null $my_stories_from = null,
+        int|null $until_date = null,
         array $_extra = [],
     ): bool
     {
         $_args = ['id' => $id];
         if ($my_stories_from !== null) {
             $_args['my_stories_from'] = $my_stories_from;
+        }
+        if ($until_date !== null) {
+            $_args['until_date'] = $until_date;
         }
 
         return (bool) $this->mp->contacts->block(...Hydrator::toWire($_args + $_extra));

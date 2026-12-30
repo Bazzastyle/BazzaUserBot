@@ -46,6 +46,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     can reply to messages in this chat, as specified by the
  *     settings during [initial
  *     configuration](https://core.telegram.org/api/bots/connected-business-bots).
+ * @param bool $spam
  * @param int|null $geo_distance Distance in meters between us and this peer
  * @param string|null $request_chat_title If set, this is a private chat with an administrator of a
  *     chat or channel to which the user sent a join request, and
@@ -84,7 +85,7 @@ final readonly class PeerSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\Pe
     use ConstructorTrait;
 
     public const TL = 'peerSettings';
-    public const FLAG_TRUE = ['report_spam', 'add_contact', 'block_contact', 'share_contact', 'need_contacts_exception', 'report_geo', 'autoarchived', 'invite_members', 'request_chat_broadcast', 'business_bot_paused', 'business_bot_can_reply'];
+    public const FLAG_TRUE = ['report_spam', 'add_contact', 'block_contact', 'share_contact', 'need_contacts_exception', 'report_geo', 'autoarchived', 'invite_members', 'request_chat_broadcast', 'business_bot_paused', 'business_bot_can_reply', 'spam'];
 
     public function __construct(
         public bool $report_spam = false,
@@ -98,6 +99,7 @@ final readonly class PeerSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\Pe
         public bool $request_chat_broadcast = false,
         public bool $business_bot_paused = false,
         public bool $business_bot_can_reply = false,
+        public bool $spam = false,
         public ?int $geo_distance = null,
         public ?string $request_chat_title = null,
         public ?int $request_chat_date = null,
@@ -128,6 +130,7 @@ final readonly class PeerSettings implements \Bazzastyle\BazzaUserBot\Tl\Type\Pe
             request_chat_broadcast: (bool) ($data['request_chat_broadcast'] ?? false),
             business_bot_paused: (bool) ($data['business_bot_paused'] ?? false),
             business_bot_can_reply: (bool) ($data['business_bot_can_reply'] ?? false),
+            spam: (bool) ($data['spam'] ?? false),
             geo_distance: isset($data['geo_distance']) ? (int) $data['geo_distance'] : null,
             request_chat_title: isset($data['request_chat_title']) ? (string) $data['request_chat_title'] : null,
             request_chat_date: isset($data['request_chat_date']) ? (int) $data['request_chat_date'] : null,

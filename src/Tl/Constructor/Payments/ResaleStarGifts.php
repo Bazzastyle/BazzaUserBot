@@ -38,6 +38,7 @@ use Bazzastyle\BazzaUserBot\Tl\Support\Hydrator;
  *     related to the current result page but
  *     to all of them, it's only returned on
  *     the first page).
+ * @param int|null $unlisted_count
  */
 final readonly class ResaleStarGifts implements \Bazzastyle\BazzaUserBot\Tl\Type\Payments\ResaleStarGifts
 {
@@ -55,6 +56,7 @@ final readonly class ResaleStarGifts implements \Bazzastyle\BazzaUserBot\Tl\Type
         public ?array $attributes = null,
         public ?int $attributes_hash = null,
         public ?array $counters = null,
+        public ?int $unlisted_count = null,
     ) {
     }
 
@@ -70,6 +72,7 @@ final readonly class ResaleStarGifts implements \Bazzastyle\BazzaUserBot\Tl\Type
             attributes: isset($data['attributes']) ? Hydrator::list($data['attributes'], \Bazzastyle\BazzaUserBot\Tl\Type\StarGiftAttribute::class) : null,
             attributes_hash: isset($data['attributes_hash']) ? (int) $data['attributes_hash'] : null,
             counters: isset($data['counters']) ? Hydrator::list($data['counters'], \Bazzastyle\BazzaUserBot\Tl\Type\StarGiftAttributeCounter::class) : null,
+            unlisted_count: isset($data['unlisted_count']) ? (int) $data['unlisted_count'] : null,
         );
     }
 }
