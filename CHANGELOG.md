@@ -1,0 +1,91 @@
+🇮🇹 Italiano · [🇬🇧 English](CHANGELOG.en.md)
+
+# Changelog
+
+Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); le versioni seguono la politica descritta
+in [VERSIONING.md](VERSIONING.md).
+
+## [Non rilasciato]
+
+## [1.3.3] - 2026-12-30
+
+### Aggiunto
+- Licenza MIT (`LICENSE`); `composer.json` passa da "proprietary" a "MIT".
+- `CHANGELOG.md` / `CHANGELOG.en.md`, `VERSIONING.md` / `VERSIONING.en.md` e `SECURITY.md` (italiano e inglese).
+- `.github/dependabot.yml`: aggiorna le azioni GitHub e i vincoli Composer, con 7 giorni di attesa su ogni nuova release.
+
+### Modificato
+- L'archivio di distribuzione (`composer require`) non contiene più test, strumenti e configurazione CI (`.gitattributes`).
+- README: il link a BazzaBot punta al repository su GitHub invece che a un percorso relativo che non funzionava.
+
+## [1.3.2] - 2026-12-30
+
+### Aggiunto
+- CI su GitHub Actions (`.github/workflows/tests.yml`, azioni fissate su SHA): test su PHP 8.2–8.5, PHPStan livello 8 e
+  controllo di copertura (soglia 95%).
+- 70 test nuovi (da 27 a 97): `Update` (tutti i tipi di evento nativi), `Context`, `UserBot`, `EventBridge`, `Env`,
+  `Config`, `AdminList`, `Connection`, `DriverDetector` e `LogSupport`. Copertura delle istruzioni da circa 54% a circa 97%
+  (`UserBot::run()` e `login()` aprono una sessione reale e non sono coperti).
+- `phpstan.neon`, `tools/check-coverage.php`, script Composer (`test`, `analyse`, `test:coverage`, `check-coverage`) e
+  `<source>` in `phpunit.xml.dist`.
+
+### Modificato
+- Annotazioni di tipo in `Context`, `Router` e `Update`, senza cambiare il comportamento.
+
+## [1.3.1] - 2026-12-29
+
+### Corretto
+- Il tag `1.3.0` era stato messo su un commit (`c8c2830`) fuori dalla storia di `master`: conteneva la rotazione dei
+  log ma **non** le classi TL tipizzate della 1.2.0 (`src/Tl/`, `Context::tl()`), e `^1.0` risolveva proprio a quella.
+  La 1.3.1 è la punta di `master`: ha tutto quello che avevano la 1.2.0 e la 1.3.0. Chi ha installato la 1.3.0 passa alla
+  1.3.1; il tag `1.3.0` resta com'è, perché è già pubblico.
+
+## [1.3.0] - 2026-12-29
+
+### Aggiunto
+- Rotazione giornaliera dei log: le righe del giorno vanno in `userbot-AAAA-MM-GG.log` e i file più vecchi di
+  `LOG_RETENTION_DAYS` giorni (oggi compreso, default 7) vengono cancellati; con 0 resta un solo file che cresce.
+
+> Attenzione: il tag `1.3.0` non contiene la parte TL, vedi la 1.3.1. Usa la 1.3.1 o successive.
+
+## [1.2.0] - 2026-11-29
+
+### Aggiunto
+- Tipi e metodi TL tipizzati, generati da MadelineProto (layer 234) con `tools/generate-tl.php`: `Tl\Type`,
+  `Tl\Constructor`, `Tl\Api` e `Context::tl()`, con risposte tipizzate e descrizioni dalla documentazione di
+  MadelineProto. Da rigenerare dopo ogni aggiornamento di MadelineProto.
+
+## [1.1.2] - 2026-11-29
+
+### Corretto
+- `OwnerOnlyMiddleware`: i messaggi di servizio (per esempio "X è entrato") passano sempre.
+
+## [1.1.1] - 2026-11-29
+
+### Corretto
+- Esempio systemd: le direttive `StartLimit*` vanno nella sezione `[Unit]`.
+
+## [1.1.0] - 2026-11-29
+
+### Aggiunto
+- Eventi diversi dai messaggi instradabili con `Router::onUpdateType()`: cancellazioni, messaggi fissati, scrittura in
+  corso, stato online, partecipanti e richieste di ingresso. Quelli che nessuno ha richiesto vengono scartati subito.
+- Esempio di unità systemd (`systemd/bazzauserbot.service.example`).
+
+## [1.0] - 2026-11-29
+
+### Aggiunto
+- Primo rilascio: userbot Telegram sopra MadelineProto con API in stile BazzaBot (`UserBot::fromEnvFile`, `Router` con
+  comandi, regex, tipi di update, testo e fallback, middleware a cipolla, `Context`), configurazione da `.env`,
+  database PDO opzionale, logger PSR-3 e `OwnerOnlyMiddleware`.
+
+[Non rilasciato]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.3.3...HEAD
+[1.3.3]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.3.2...1.3.3
+[1.3.2]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.3.1...1.3.2
+[1.3.1]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.2.0...1.3.1
+[1.3.0]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.1.2...1.3.0
+[1.2.0]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.1.2...1.2.0
+[1.1.2]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/Bazzastyle/BazzaUserBot/compare/1.0...1.1.0
+[1.0]: https://github.com/Bazzastyle/BazzaUserBot/tree/1.0

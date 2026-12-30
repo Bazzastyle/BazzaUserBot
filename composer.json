@@ -2,7 +2,7 @@
     "name": "bazzastyle/bazzauserbot",
     "description": "Framework per userbot Telegram sopra MadelineProto, con API in stile BazzaBot.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.2",
         "ext-json": "*",

@@ -1,0 +1,9 @@
+# What "composer require" downloads (the dist archive) holds the library, its examples and its documentation only:
+# tests, tools and CI configuration stay in the repository.
+/.github export-ignore
+/tests export-ignore
+/tools export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml.dist export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore

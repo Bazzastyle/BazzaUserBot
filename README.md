@@ -1,6 +1,6 @@
 # BazzaUserBot
 
-Framework per **userbot Telegram** (account utente via MTProto) sopra [MadelineProto](https://github.com/danog/madelineproto) v8, con API in stile [BazzaBot](../vendor/bazzastyle/bazzabot): `fromEnvFile`, `Router`, `Context`, middleware, `.env`, PDO opzionale.
+Framework per **userbot Telegram** (account utente via MTProto) sopra [MadelineProto](https://github.com/danog/madelineproto) v8, con API in stile [BazzaBot](https://github.com/Bazzastyle/BazzaBot): `fromEnvFile`, `Router`, `Context`, middleware, `.env`, PDO opzionale.
 
 Pacchetto autonomo (proprio `vendor/`): MadelineProto porta dipendenze amphp che non devono mescolarsi con il vendor condiviso dei bot.
 
