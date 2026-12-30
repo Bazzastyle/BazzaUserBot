@@ -1,6 +1,6 @@
 # BazzaUserBot
 
-[![API](https://img.shields.io/badge/MadelineProto-8.27.1%09--%20December%2030,%202026-28a8ea.svg?logo=monster)](https://core.telegram.org/bots/api)
+[![API](https://img.shields.io/badge/MadelineProto-8.27.1%09--%20December%2030,%202026-28a8ea.svg?logo=monster)](https://docs.madelineproto.xyz/)
 
 [![Licenza](https://img.shields.io/github/license/Bazzastyle/BazzaUserBot)](LICENSE)
 [![Tests](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml)

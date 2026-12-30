@@ -7,6 +7,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-30
+
+### Added
+- CI uploads coverage to Codecov and Qlty (secrets `CODECOV_TOKEN` and `QLTY_COVERAGE_TOKEN`) and keeps `clover.xml` as an artifact.
+- `.qlty/qlty.toml`: excludes generated code (`src/Tl/`) from Qlty's analysis.
+- README badges (CI, coverage, Qlty, Stryker, Plumb, PHPStan, Packagist, MadelineProto).
+
 ## [1.4.1] - 2026-12-30
 
 ### Added

@@ -1,0 +1,15 @@
+config_version = "0"
+
+# Code generated from the Telegram TL schema (tools/generate-tl.php): thousands of near-identical classes.
+# They are guarded by `composer check-tl` and would drown the duplication and complexity numbers of the
+# hand-written code.
+exclude_patterns = [
+  "src/Tl/**",
+  "docs/**",
+  "vendor/**",
+]
+
+# Test code is analysed as tests (looser rules), not as production code.
+test_patterns = [
+  "tests/**",
+]

@@ -7,6 +7,13 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.4.2] - 2026-12-30
+
+### Aggiunto
+- La CI invia la copertura a Codecov e a Qlty (secret `CODECOV_TOKEN` e `QLTY_COVERAGE_TOKEN`) e conserva `clover.xml` come artefatto.
+- `.qlty/qlty.toml`: esclude il codice generato (`src/Tl/`) dall'analisi di Qlty.
+- Badge nei README (CI, copertura, Qlty, Stryker, Plumb, PHPStan, Packagist, MadelineProto).
+
 ## [1.4.1] - 2026-12-30
 
 ### Aggiunto

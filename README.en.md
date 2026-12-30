@@ -1,6 +1,6 @@
 # BazzaUserBot
 
-[![API](https://img.shields.io/badge/MadelineProto-8.27.1%09--%20December%2030,%202026-28a8ea.svg?logo=monster)](https://core.telegram.org/bots/api)
+[![API](https://img.shields.io/badge/MadelineProto-8.27.1%09--%20December%2030,%202026-28a8ea.svg?logo=monster)](https://docs.madelineproto.xyz/)
 
 [![Licenza](https://img.shields.io/github/license/Bazzastyle/BazzaUserBot)](LICENSE)
 [![Tests](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Bazzastyle/BazzaUserBot/actions/workflows/tests.yml)
@@ -18,9 +18,9 @@
 [![Maintainability](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot/maintainability.svg)](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot)
 [![Code Coverage](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot/coverage.svg)](https://qlty.sh/gh/Bazzastyle/projects/BazzaUserBot)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen)](phpstan.neon)
-[![Mutation testing badge](https://img.shields.io/endpoint?v=1&style=flat-square&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FBazzastyle%2FBazzaUserBot%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/Bazzastyle/BazzaUserBot/master)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FBazzastyle%2FBazzaUserBot%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/Bazzastyle/BazzaUserBot/master)
 
-[![Plumb score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/composite.svg?v=1)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
+[![Plumb score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/composite.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
 [![Plumb security score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/security.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
 [![Plumb maintenance score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/maintenance.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
 [![Plumb ecosystem score](https://plumbphp.dev/badges/bazzastyle/bazzauserbot/ecosystem.svg)](https://plumbphp.dev/packages/bazzastyle/bazzauserbot)
