@@ -1,0 +1,119 @@
+name: Regenerate TL
+
+# Keeps src/Tl in step with Telegram. Every week it installs the newest MadelineProto the constraint allows and
+# asks tools/check-tl.php whether src/Tl still matches its schema. If nothing changed in the code (a reworded
+# description does not count) the run ends there. Otherwise it regenerates src/Tl with the descriptions from
+# MadelineProtoDocs, raises the danog/madelineproto constraint to the version that was used, updates the layer
+# and the counts in the READMEs, runs the tests and PHPStan, and opens a pull request with the result. A
+# regeneration that fails tests or static analysis still produces a PR, but as a draft with the problem written
+# in its description, so it is never merged by accident.
+#
+# What stays manual: read the diff, add the entry to CHANGELOG.md / CHANGELOG.en.md, merge, tag.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # every Monday, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: json, mbstring, pdo, pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      # Exit status of check-tl.php: 0 in step, 1 drift, 2 the check itself failed.
+      - name: Is src/Tl still in step?
+        id: check
+        run: |
+          set +e
+          php tools/check-tl.php
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+
+      - name: Get the descriptions
+        if: steps.check.outputs.status == '1'
+        run: git clone --quiet --depth 1 https://github.com/danog/MadelineProtoDocs "$RUNNER_TEMP/mpdocs"
+
+      - name: Regenerate src/Tl
+        if: steps.check.outputs.status == '1'
+        run: php tools/generate-tl.php --docs="$RUNNER_TEMP/mpdocs/docs/API_docs" | tee "$RUNNER_TEMP/regenerate.log"
+
+      # The package needs the MadelineProto whose layer it was generated from.
+      - name: Raise the MadelineProto constraint
+        if: steps.check.outputs.status == '1'
+        run: |
+          version="$(composer show danog/madelineproto --format=json | php -r 'echo json_decode((string) stream_get_contents(STDIN))->versions[0];')"
+          composer require "danog/madelineproto:^${version}" --no-update --no-interaction
+          php tools/update-tl-readme.php "$RUNNER_TEMP/regenerate.log"
+
+      - name: Run the test suite
+        id: tests
+        if: steps.check.outputs.status == '1'
+        continue-on-error: true
+        run: vendor/bin/phpunit --no-progress 2>&1 | tee "$RUNNER_TEMP/phpunit.log"; exit "${PIPESTATUS[0]}"
+
+      - name: Static analysis
+        id: analysis
+        if: steps.check.outputs.status == '1'
+        continue-on-error: true
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G 2>&1 | tee "$RUNNER_TEMP/phpstan.log"; exit "${PIPESTATUS[0]}"
+
+      - name: Describe the result
+        id: report
+        if: steps.check.outputs.status == '1'
+        run: |
+          {
+            echo 'body<<EOF_BODY'
+            echo 'Automatic regeneration of `src/Tl` from the installed MadelineProto schema (`tools/generate-tl.php`).'
+            echo
+            head -n 1 "$RUNNER_TEMP/regenerate.log"
+            echo
+            echo "- Test suite: **${{ steps.tests.outcome }}**"
+            echo "- PHPStan: **${{ steps.analysis.outcome }}**"
+            echo
+            echo 'Still to do by hand: read the diff, add the entry to `CHANGELOG.md` and `CHANGELOG.en.md`, merge, tag.'
+            echo
+            if [ "${{ steps.tests.outcome }}" != "success" ]; then
+              echo '### Failing tests'
+              echo '```'
+              tail -n 60 "$RUNNER_TEMP/phpunit.log"
+              echo '```'
+            fi
+            if [ "${{ steps.analysis.outcome }}" != "success" ]; then
+              echo '### PHPStan'
+              echo '```'
+              tail -n 60 "$RUNNER_TEMP/phpstan.log"
+              echo '```'
+            fi
+            echo 'EOF_BODY'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        if: steps.check.outputs.status == '1'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          # Pull requests opened with GITHUB_TOKEN do not trigger other workflows;
+          # set the REGEN_TOKEN secret (a personal access token) to run Tests on the PR as well.
+          token: ${{ secrets.REGEN_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: tl-regeneration
+          commit-message: 'Regenerate TL classes'
+          title: 'Regenerate TL classes'
+          body: ${{ steps.report.outputs.body }}
+          draft: ${{ steps.tests.outcome != 'success' || steps.analysis.outcome != 'success' }}
+          delete-branch: true

@@ -25,8 +25,14 @@ final class DriverDetector
                 . 'Available drivers on this system: %s',
                 $driver,
                 $driver,
-                implode(', ', \PDO::getAvailableDrivers()) ?: '(none)',
+                self::describe(\PDO::getAvailableDrivers()),
             ));
         }
+    }
+
+    /** @param array<int, string> $drivers */
+    private static function describe(array $drivers): string
+    {
+        return $drivers === [] ? '(none)' : implode(', ', $drivers);
     }
 }

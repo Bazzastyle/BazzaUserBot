@@ -42,12 +42,10 @@ final class Router
      * @param array<int, string> $commandPrefixes simboli che attivano il matching dei comandi,
      *        es. ['.', '/']. Se vuoto vale ['.'] (convenzione tipica degli userbot).
      */
-    public function __construct(array $commandPrefixes = ['.'])
+    public function __construct(array $commandPrefixes = [])
     {
-        $prefixes = array_values(array_unique(array_filter(
-            $commandPrefixes,
-            static fn (string $prefix): bool => $prefix !== '',
-        )));
+        // Unique, because the single-character ones become a character list for ltrim(), where ".." would mean a range.
+        $prefixes = array_unique(array_filter($commandPrefixes, static fn (string $prefix): bool => $prefix !== ''));
 
         if ($prefixes === []) {
             $prefixes = ['.'];

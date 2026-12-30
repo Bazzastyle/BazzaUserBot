@@ -171,6 +171,63 @@ final class UserBotTest extends TestCase
         $this->settings($blocked);
     }
 
+    public function testASignalToStopEndsTheLoopCleanlyAndIsLogged(): void
+    {
+        $bot = UserBot::fromEnvFile($this->env([]));
+        $calls = 0;
+
+        // MadelineProto raises SignalException, possibly wrapped by the event loop, when systemd sends SIGTERM/SIGINT.
+        $this->runUntilStopped($bot, static function () use (&$calls): void {
+            $calls++;
+            throw new \Amp\SignalException('SIGTERM received');
+        });
+        $this->runUntilStopped($bot, static function (): void {
+            throw new \RuntimeException('Uncaught SignalException in the loop', 0, new \Amp\SignalException('SIGINT received'));
+        });
+
+        self::assertSame(1, $calls);
+        $log = (string) file_get_contents(glob($this->dir . '/var/userbot-*.log')[0]);
+        self::assertStringContainsString('Arresto richiesto (SIGTERM received): esco.', $log);
+        self::assertStringContainsString('Arresto richiesto (SIGINT received): esco.', $log);
+    }
+
+    public function testALoopThatEndsOnItsOwnLogsNothingAndOtherErrorsAreRethrown(): void
+    {
+        $bot = UserBot::fromEnvFile($this->env(['APP_LOG_PATH' => 'quiet/q.log']));
+        $this->runUntilStopped($bot, static fn (): null => null);
+        self::assertSame([], glob($this->dir . '/quiet/q-*.log') ?: [], 'nothing was logged');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('real failure');
+        $this->runUntilStopped($bot, static function (): void {
+            throw new \RuntimeException('real failure');
+        });
+    }
+
+    public function testTheAccountNameIsTheUsernameThenTheIdThenAQuestionMark(): void
+    {
+        $name = new \ReflectionMethod(UserBot::class, 'accountName');
+
+        self::assertSame('mario', $name->invoke(null, ['username' => 'mario', 'id' => 7]));
+        self::assertSame(7, $name->invoke(null, ['id' => 7]));
+        self::assertSame('?', $name->invoke(null, []));
+        self::assertSame('?', $name->invoke(null, null));
+    }
+
+    private function runUntilStopped(UserBot $bot, \Closure $loop): void
+    {
+        (new \ReflectionMethod($bot, 'runUntilStopped'))->invoke($bot, $loop);
+    }
+
+    public function testRelativePathsAreResolvedAgainstTheBaseFolderWhateverItsTrailingSlash(): void
+    {
+        $resolve = new \ReflectionMethod(UserBot::class, 'resolve');
+
+        self::assertSame('/base/var/x.log', $resolve->invoke(null, '/base/', 'var/x.log'));
+        self::assertSame('/base/var/x.log', $resolve->invoke(null, '/base', 'var/x.log'));
+        self::assertSame('/abs/x.log', $resolve->invoke(null, '/base', '/abs/x.log'));
+    }
+
     private function retention(UserBot $bot): int
     {
         $property = new \ReflectionProperty($bot->logger, 'retentionDays');

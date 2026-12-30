@@ -20,6 +20,14 @@ final class DriverDetectorTest extends TestCase
         self::assertFalse(DriverDetector::isAvailable('nonexistent'));
     }
 
+    public function testTheDriverListReadsNoneWhenThereAreNoDrivers(): void
+    {
+        $describe = new \ReflectionMethod(DriverDetector::class, 'describe');
+
+        self::assertSame('(none)', $describe->invoke(null, []));
+        self::assertSame('sqlite, mysql', $describe->invoke(null, ['sqlite', 'mysql']));
+    }
+
     public function testAssertAvailableNamesTheMissingExtension(): void
     {
         try {

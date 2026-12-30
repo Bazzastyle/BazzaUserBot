@@ -83,7 +83,7 @@ jobs:
     env:
       # Minimum statement coverage of the hand-written code (src/, generated src/Tl excluded). UserBot::run()
       # and login() open a real Telegram session, so they are not covered.
-      COVERAGE_MIN: '95'
+      COVERAGE_MIN: '100'
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

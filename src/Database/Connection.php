@@ -47,14 +47,20 @@ final class Connection
             throw new ConfigException('DB_DRIVER is not configured');
         }
 
-        return new self($driver, [
+        return new self($driver, self::paramsFromConfig($config));
+    }
+
+    /** @return array<string, mixed> */
+    private static function paramsFromConfig(Config $config): array
+    {
+        return [
             'host' => $config->getString('DB_HOST'),
             'port' => $config->getInt('DB_PORT'),
             'name' => $config->getString('DB_NAME'),
             'user' => $config->getString('DB_USER'),
             'password' => $config->getString('DB_PASSWORD'),
             'charset' => $config->getString('DB_CHARSET', 'utf8mb4'),
-        ]);
+        ];
     }
 
     /**
@@ -131,6 +137,7 @@ final class Connection
                 default => \PDO::PARAM_STR,
             };
 
+            // @infection-ignore-all (PDO adds the colon itself when it is missing; SQLite cannot tell the two apart)
             $placeholder = str_starts_with($name, ':') ? $name : ':' . $name;
             $stmt->bindValue($placeholder, $value, $paramType);
         }

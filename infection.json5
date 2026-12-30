@@ -23,8 +23,8 @@
     "mutators": {
         "@default": true
     },
-    // Floor, a little below the last measurement (≈95%): CI fails if the score drops under it. Raise it as survivors are killed.
-    "minMsi": 92,
-    "minCoveredMsi": 92,
+    // Floor, a little below the last measurement (100%): CI fails if the score drops under it. Raise it as survivors are killed.
+    "minMsi": 98,
+    "minCoveredMsi": 98,
     "timeout": 20
 }

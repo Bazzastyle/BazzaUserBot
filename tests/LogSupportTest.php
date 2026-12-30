@@ -43,4 +43,12 @@ final class LogSupportTest extends TestCase
         self::assertSame('(array)', $out['arr']);
         self::assertSame('(stdClass)', $out['obj']);
     }
+
+    public function testItIsAUtilityClassThatCannotBeBuiltFromOutside(): void
+    {
+        $constructor = new \ReflectionMethod(LogSupport::class, '__construct');
+
+        self::assertTrue($constructor->isPrivate());
+        $constructor->invoke((new \ReflectionClass(LogSupport::class))->newInstanceWithoutConstructor());
+    }
 }

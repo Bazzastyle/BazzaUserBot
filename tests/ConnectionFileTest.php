@@ -42,6 +42,28 @@ final class ConnectionFileTest extends TestCase
         self::assertSame([['v' => 1]], $other->query('SELECT v FROM t'));
     }
 
+    public function testTheNullTypeBindsNullEvenForAValue(): void
+    {
+        $db = new Connection('sqlite', ['path' => ':memory:']);
+
+        self::assertSame(1, (int) $db->query('SELECT :v IS NULL AS n', [[':v', 'x', 'null']])[0]['n']);
+        self::assertSame(0, (int) $db->query('SELECT :v IS NULL AS n', [['v', 'x', 'str']])[0]['n']);
+    }
+
+    public function testEveryConnectionSettingIsReadFromItsOwnConfigKey(): void
+    {
+        $params = new \ReflectionMethod(Connection::class, 'paramsFromConfig');
+
+        self::assertSame(
+            ['host' => 'h', 'port' => 3307, 'name' => 'n', 'user' => 'u', 'password' => 'p', 'charset' => 'latin1'],
+            $params->invoke(null, new Config(['DB_HOST' => 'h', 'DB_PORT' => '3307', 'DB_NAME' => 'n', 'DB_USER' => 'u', 'DB_PASSWORD' => 'p', 'DB_CHARSET' => 'latin1'])),
+        );
+        self::assertSame(
+            ['host' => null, 'port' => null, 'name' => null, 'user' => null, 'password' => null, 'charset' => 'utf8mb4'],
+            $params->invoke(null, new Config([])),
+        );
+    }
+
     public function testThePathWinsOverTheHostAndTheHostIsReadFromTheConfig(): void
     {
         $path = $this->dir . '/path.sqlite';

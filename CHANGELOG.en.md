@@ -7,6 +7,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
+### Added
+- `UserBot::run()` ends cleanly (exit status 0, a line in the log) when the process receives SIGINT, SIGTERM or SIGQUIT, for instance on `systemctl stop`: it used to end with a fatal `SignalException` and `status=1/FAILURE`. Any other error is rethrown.
+- `regenerate-tl.yml` workflow: every Monday it checks whether `src/Tl` still matches the newest MadelineProto the constraint allows; if the code changed it regenerates `src/Tl` with the descriptions, raises the `danog/madelineproto` constraint, updates the layer and the counts in the READMEs (`tools/update-tl-readme.php`), runs the tests and PHPStan and opens a pull request (a draft if anything fails). Still manual: review, CHANGELOG, merge and tag.
+
+### Changed
+- Coverage at 100% (lines): CI now requires 100% instead of 95%. Only the lines that open a real Telegram session (`run()`, `login()`) and an unreachable I/O error branch of `file()` are left out, marked with `@codeCoverageIgnore` and a comment.
+- Mutation score at 100% on covered code (CI floor 98%). Equivalent mutants, the ones that do not change behaviour, are marked in the code with `@infection-ignore-all` and the reason; the others are killed by new tests (prefix order, repeated prefixes, the `null` SQL parameter type, `DB_*` settings, trailing slash of the base folder).
+- `AdminList` keeps ids as a list of unique integers (behaviour unchanged) and `fromConfig()` leaves spaces and empty items to the constructor.
+
 ## [1.4.3] - 2026-12-30
 
 ### Added

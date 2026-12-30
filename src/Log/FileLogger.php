@@ -35,12 +35,14 @@ final class FileLogger extends AbstractLogger
         private readonly string $filePath,
         private readonly string $channel = 'bot',
         private readonly string $minLevel = LogLevel::DEBUG,
+        // @infection-ignore-all (0 and -1 both mean "no rotation")
         private readonly int $retentionDays = 0,
         ?\Closure $clock = null,
     ) {
         $this->clock = $clock ?? time(...);
 
         $dir = dirname($filePath);
+        // @infection-ignore-all (the last is_dir() only matters when another process creates the folder at the same moment)
         if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
             throw new ConfigException(sprintf('Unable to create log directory: %s', $dir));
         }
@@ -175,12 +177,14 @@ final class FileLogger extends AbstractLogger
      */
     private function interpolate(string $message, array $context): string
     {
+        // @infection-ignore-all (a shortcut: without braces strtr() would return the same text)
         if (!str_contains($message, '{')) {
             return $message;
         }
 
         $replace = [];
         foreach ($context as $key => $value) {
+            // @infection-ignore-all (strtr() converts the values to strings by itself)
             $replace['{' . $key . '}'] = (string) $value;
         }
 

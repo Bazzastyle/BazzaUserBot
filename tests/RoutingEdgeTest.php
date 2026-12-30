@@ -31,6 +31,55 @@ final class RoutingEdgeTest extends TestCase
         self::assertSame(1, $hits);
     }
 
+    public function testTheLongestPrefixIsTriedFirst(): void
+    {
+        $hits = [];
+        $router = (new Router(['a', 'ab']))
+            ->command('x', static function () use (&$hits): void {
+                $hits[] = 'x';
+            })
+            ->command('bx', static function () use (&$hits): void {
+                $hits[] = 'bx';
+            });
+
+        $router->dispatch($this->ctx('abx'));
+
+        self::assertSame(['x'], $hits, '"ab" + "x", not "a" + "bx"');
+    }
+
+    public function testRepeatedPrefixesAreHarmless(): void
+    {
+        $hits = 0;
+        // A repeated "." would turn into ".." in the character list given to ltrim(), which PHP reads as a range.
+        set_error_handler(static function (int $no, string $message): never {
+            throw new \ErrorException($message);
+        });
+        try {
+            $router = (new Router(['.', '.', '/']))->command('go', static function () use (&$hits): void {
+                $hits++;
+            });
+        } finally {
+            restore_error_handler();
+        }
+
+        $router->dispatch($this->ctx('.go'));
+        $router->dispatch($this->ctx('/go'));
+
+        self::assertSame(2, $hits);
+    }
+
+    public function testOnlyEmptyPrefixesFallBackToTheDot(): void
+    {
+        $hits = 0;
+        $router = (new Router(['']))->command('ping', static function () use (&$hits): void {
+            $hits++;
+        });
+
+        $router->dispatch($this->ctx('.ping'));
+
+        self::assertSame(1, $hits);
+    }
+
     public function testCommandNamesAreNormalisedWhenRegistered(): void
     {
         $hits = [];

@@ -7,6 +7,17 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.5.0] - 2026-12-30
+
+### Aggiunto
+- `UserBot::run()` termina in modo pulito (codice di uscita 0, riga nel log) quando il processo riceve SIGINT, SIGTERM o SIGQUIT, ad esempio con `systemctl stop`: prima finiva con un errore fatale `SignalException` e `status=1/FAILURE`. Qualsiasi altro errore viene rilanciato.
+- Workflow `regenerate-tl.yml`: ogni lunedì verifica se `src/Tl` è ancora allineato al MadelineProto più recente consentito dal vincolo; se il codice è cambiato rigenera `src/Tl` con le descrizioni, alza il vincolo `danog/madelineproto`, aggiorna layer e numeri nei README (`tools/update-tl-readme.php`), esegue test e PHPStan e apre una pull request (in bozza se qualcosa fallisce). Restano manuali: revisione, CHANGELOG, merge e tag.
+
+### Modificato
+- Copertura al 100% (righe): la CI ora richiede il 100% invece del 95%. Fuori dal conteggio restano solo le righe che aprono una vera sessione Telegram (`run()`, `login()`) e un ramo di errore di I/O di `file()` non raggiungibile; sono segnati con `@codeCoverageIgnore` e un commento.
+- Mutation score al 100% sul codice coperto (soglia in CI 98%). I mutanti equivalenti, cioè che non cambiano il comportamento, sono marcati nel codice con `@infection-ignore-all` e il motivo; gli altri sono uccisi da test nuovi (ordine dei prefissi, ripetizioni, tipo `null` dei parametri SQL, impostazioni `DB_*`, slash finale della cartella base).
+- `AdminList` tiene gli id in una lista di interi senza ripetizioni (comportamento invariato) e `fromConfig()` si affida al costruttore per spazi e voci vuote.
+
 ## [1.4.3] - 2026-12-30
 
 ### Aggiunto

@@ -12,7 +12,7 @@ use Bazzastyle\BazzaUserBot\Config\Config;
  */
 final class AdminList
 {
-    /** @var array<int, true> */
+    /** @var list<int> */
     private readonly array $ids;
 
     /** @param array<int, int|string> $ids */
@@ -21,26 +21,24 @@ final class AdminList
         $normalized = [];
         foreach ($ids as $id) {
             if (is_numeric($id)) {
-                $normalized[(int) $id] = true;
+                $normalized[] = (int) $id;
             }
         }
 
-        $this->ids = $normalized;
+        $this->ids = array_values(array_unique($normalized));
     }
 
     public static function fromConfig(Config $config, string $key = 'ADMINS'): self
     {
         $raw = $config->getString($key, '') ?? '';
 
-        return new self(array_filter(
-            array_map('trim', explode(',', $raw)),
-            static fn (string $id): bool => $id !== '',
-        ));
+        // Spaces around an id and empty items ("5, ,6") are dealt with by the constructor: it only keeps numeric values.
+        return new self(explode(',', $raw));
     }
 
     public function isAdmin(int|string|null $userId): bool
     {
-        return $userId !== null && is_numeric($userId) && isset($this->ids[(int) $userId]);
+        return $userId !== null && is_numeric($userId) && in_array((int) $userId, $this->ids, true);
     }
 
     public function isEmpty(): bool
@@ -48,9 +46,9 @@ final class AdminList
         return $this->ids === [];
     }
 
-    /** @return array<int, int> */
+    /** @return list<int> */
     public function all(): array
     {
-        return array_keys($this->ids);
+        return $this->ids;
     }
 }

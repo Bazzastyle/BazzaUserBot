@@ -24,6 +24,13 @@ final class AuthTest extends TestCase
         self::assertFalse($admins->isAdmin(null));
     }
 
+    public function testRepeatedIdsAreKeptOnceAndTheListIsReindexed(): void
+    {
+        $admins = new AdminList([5, '5', 6, 5.0, '6']);
+
+        self::assertSame([5, 6], $admins->all());
+    }
+
     public function testTheListIsReadFromAConfigKey(): void
     {
         $admins = AdminList::fromConfig(new Config(['ADMINS' => ' 5 , ,6,x']));

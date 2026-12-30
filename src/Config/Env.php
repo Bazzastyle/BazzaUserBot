@@ -22,10 +22,13 @@ final class Env
             throw new ConfigException(sprintf('Env file not found or not readable: %s', $path));
         }
 
-        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $lines = file($path, FILE_IGNORE_NEW_LINES);
+        // file() fails here only on an I/O error right after is_readable() said yes (a race), so tests cannot reach it.
+        // @codeCoverageIgnoreStart
         if ($lines === false) {
             throw new ConfigException(sprintf('Unable to read env file: %s', $path));
         }
+        // @codeCoverageIgnoreEnd
 
         $values = [];
         foreach ($lines as $line) {
@@ -44,8 +47,12 @@ final class Env
      */
     private static function parseLine(string $line): ?array
     {
+        // Mutation testing: the next three statements are redundant on purpose (readability). Blank and comment lines,
+        // and indentation, are rejected anyway by the "=" and key checks below, so no test can tell the difference.
+        // @infection-ignore-all
         $line = trim($line);
 
+        // @infection-ignore-all
         if ($line === '' || str_starts_with($line, '#')) {
             return null;
         }
