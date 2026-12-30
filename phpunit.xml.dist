@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php" colors="true" failOnWarning="true">
-    <testsuites><testsuite name="BazzaUserBot"><directory>tests</directory></testsuite></testsuites>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="BazzaUserBot"><directory>tests</directory></testsuite>
+    </testsuites>
+    <!-- What coverage is measured on. src/Tl is generated from MadelineProto's TL schema (tools/generate-tl.php)
+         and would drown the numbers of the hand-written code. -->
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+        <exclude>
+            <directory>src/Tl</directory>
+        </exclude>
+    </source>
 </phpunit>

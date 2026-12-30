@@ -1,0 +1,20 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    # src/Tl is generated from MadelineProto's TL schema (tools/generate-tl.php) and regenerated wholesale.
+    excludePaths:
+        - src/Tl
+
+    ignoreErrors:
+        # $api is MadelineProto's API facade: its methods are magic (__call), unknown to static analysis.
+        -
+            identifier: method.notFound
+            path: src/Routing/Context.php
+        # MadelineProto declares getReportPeers() pure, but the peers come from the current UserBot (static state).
+        -
+            identifier: impure.staticPropertyAccess
+            path: src/Runtime/EventBridge.php
+        -
+            identifier: possiblyImpure.methodCall
+            path: src/Runtime/EventBridge.php

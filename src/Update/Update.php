@@ -57,7 +57,11 @@ final class Update
         return $this->prop('senderId') ?? $this->prop('userId');
     }
 
-    /** Id dei messaggi coinvolti (cancellati o fissati), array vuoto per gli altri update. */
+    /**
+     * Id dei messaggi coinvolti (cancellati o fissati), array vuoto per gli altri update.
+     *
+     * @return array<int, int>
+     */
     public function getMessageIds(): array
     {
         $ids = $this->prop('ids');

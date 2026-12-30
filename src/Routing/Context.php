@@ -18,6 +18,7 @@ use Psr\Log\LoggerInterface;
  */
 final class Context
 {
+    /** @var array<string, mixed> */
     private array $attributes = [];
     private bool $propagationStopped = false;
     private ?TlApi $tl = null;

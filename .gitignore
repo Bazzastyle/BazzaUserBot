@@ -4,3 +4,5 @@ vendor/
 composer.lock
 *.madeline
 .phpunit.result.cache
+/build/
+/.phpunit.cache/

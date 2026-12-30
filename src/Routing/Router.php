@@ -20,7 +20,7 @@ final class Router
     /** @var array<string, callable(Context, string): void> */
     private array $commandHandlers = [];
 
-    /** @var array<int, array{0: string, 1: callable(Context, array): void}> */
+    /** @var array<int, array{0: string, 1: callable(Context, array<int|string, string>): void}> */
     private array $regexHandlers = [];
 
     /** @var array<string, callable(Context): void> chiave: UpdateType::value */
