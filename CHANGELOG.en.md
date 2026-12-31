@@ -7,6 +7,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-31
+
+### Added
+- Documentation website (`site/`, Italian and English) published to GitHub Pages by the `pages.yml` workflow, which first checks that `docs/` matches the site texts (`python3 site/to-docs.py`) and that internal links resolve. `site/` is not part of the package distributed by Composer.
+- Detailed documentation in Italian (`docs/`) and English (`docs/en/`): installation and first run, configuration, routing and events, typed MTProto API, running continuously with systemd, class reference, tests and security. A "Documentation" section in the README. No code changes.
+
 ## [1.5.0] - 2026-12-30
 
 ### Added

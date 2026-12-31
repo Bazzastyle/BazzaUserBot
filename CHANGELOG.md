@@ -7,6 +7,12 @@ in [VERSIONING.md](VERSIONING.md).
 
 ## [Non rilasciato]
 
+## [1.5.1] - 2026-12-31
+
+### Aggiunto
+- Sito web della documentazione (`site/`, italiano e inglese) pubblicato su GitHub Pages dal workflow `pages.yml`, che prima controlla che `docs/` sia allineata ai testi del sito (`python3 site/to-docs.py`) e che i link interni siano validi. `site/` non è nel pacchetto distribuito da Composer.
+- Documentazione dettagliata in italiano (`docs/`) e inglese (`docs/en/`): installazione e primo avvio, configurazione, routing ed eventi, API MTProto tipizzata, esecuzione continua con systemd, riferimento delle classi, test e sicurezza. Nel README la sezione «Documentazione». Nessuna modifica al codice.
+
 ## [1.5.0] - 2026-12-30
 
 ### Aggiunto

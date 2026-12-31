@@ -1,0 +1,67 @@
+{
+  "name": "BazzaUserBot",
+  "version": "1.5.0",
+  "accent": "#7c3aed",
+  "mono": "U",
+  "logo": "U",
+  "github": "https://github.com/Bazzastyle/BazzaUserBot",
+  "packagist": "https://packagist.org/packages/bazzastyle/bazzauserbot",
+  "other_name": "BazzaBot",
+  "other_url": "../../BazzaBot/index.html",
+  "desc": {
+    "it": "Framework per userbot Telegram (account utente via MTProto) sopra MadelineProto v8, con API in stile BazzaBot.",
+    "en": "Framework for Telegram userbots (user account over MTProto) on top of MadelineProto v8, with a BazzaBot-style API."
+  },
+  "groups": {
+    "it": [
+      {
+        "title": "Iniziare",
+        "pages": [
+          "index",
+          "installation",
+          "configuration"
+        ]
+      },
+      {
+        "title": "Guide",
+        "pages": [
+          "routing",
+          "tl",
+          "deploy"
+        ]
+      },
+      {
+        "title": "Riferimento",
+        "pages": [
+          "reference",
+          "project"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Getting started",
+        "pages": [
+          "index",
+          "installation",
+          "configuration"
+        ]
+      },
+      {
+        "title": "Guides",
+        "pages": [
+          "routing",
+          "tl",
+          "deploy"
+        ]
+      },
+      {
+        "title": "Reference",
+        "pages": [
+          "reference",
+          "project"
+        ]
+      }
+    ]
+  }
+}

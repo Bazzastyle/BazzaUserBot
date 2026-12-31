@@ -131,6 +131,20 @@ vendor/bin/phpunit
 
 **Verificare l'allineamento** con il MadelineProto installato (offline, ignora le descrizioni): `composer check-tl`. Esce con codice 1 e elenca i file nuovi, spariti o cambiati se lo schema Telegram installato non coincide più con `src/Tl/`.
 
+## Documentazione
+
+Sito web (italiano e inglese): [https://bazzastyle.github.io/BazzaUserBot/](https://bazzastyle.github.io/BazzaUserBot/).
+
+| Argomento | Contenuto |
+|---|---|
+| [Installazione e primo avvio](docs/installation.md) | credenziali, login, struttura consigliata, primo comando |
+| [Configurazione](docs/configuration.md) | tutte le variabili `.env`, percorsi relativi, database, proprietà di `UserBot` |
+| [Routing, eventi e middleware](docs/routing.md) | ordine di risoluzione, comandi, regex, tipi di update, `Context`, `OwnerOnlyMiddleware` |
+| [API MTProto tipizzata](docs/tl.md) | tipi, costruttori e metodi TL, `_extra`, aggiornamento dopo un upgrade di MadelineProto |
+| [Esecuzione continua](docs/deploy.md) | systemd, log, buone pratiche |
+| [Riferimento delle classi](docs/reference.md) | API pubblica, eccezioni, strumenti |
+| [Test, qualità e sicurezza](docs/testing.md) | copertura, mutation testing, checklist di sicurezza |
+
 ## Test
 ```bash
 vendor/bin/phpunit
